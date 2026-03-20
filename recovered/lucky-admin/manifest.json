@@ -1,0 +1,40 @@
+{
+  "extractedAt": "2026-03-19T07:02:21.838Z",
+  "mode": "best-effort",
+  "notes": [
+    "Recovered from webpack eval bundles with embedded sourceURL metadata.",
+    "Vue single-file components are split into .script.js, .render.js, and .style.css fragments.",
+    "These files are editable and trace back to original src paths, but they are not guaranteed to be immediately rebuildable."
+  ],
+  "counts": {
+    "bundleFiles": 40,
+    "evalPayloads": 1505,
+    "jsModules": 35,
+    "vueFiles": 56,
+    "filesWritten": 245
+  },
+  "dependencyHints": [
+    "axios",
+    "echarts",
+    "element-ui",
+    "element-ui/lib/locale/lang/en",
+    "element-ui/lib/locale/lang/vi",
+    "element-ui/lib/locale/lang/zh-TW",
+    "element-ui/lib/theme-chalk/fonts/element-icons.ttf",
+    "element-ui/lib/theme-chalk/fonts/element-icons.woff",
+    "element-ui/lib/theme-chalk/index.css",
+    "js-cookie",
+    "moment",
+    "normalize.css/normalize.css",
+    "nprogress",
+    "nprogress/nprogress.css",
+    "numbro",
+    "path",
+    "vue",
+    "vue-amap",
+    "vue-i18n",
+    "vue-json-excel",
+    "vue-router",
+    "vuex"
+  ]
+}

@@ -1,0 +1,203 @@
+.filter-container .filter-item[data-v-28afff90] {
+  margin-right: 10px;
+  margin-bottom: 10px;
+}
+.clearfix[data-v-28afff90]:before,
+.clearfix[data-v-28afff90]:after {
+  display: table;
+  content: "";
+}
+.clearfix[data-v-28afff90]:after {
+  clear: both;
+}
+.box-card[data-v-28afff90] {
+  width: 100%;
+}
+.bet-breakdown[data-v-28afff90] {
+  margin-top: 20px;
+}
+.bet-breakdown__title[data-v-28afff90] {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #606266;
+}
+.bet-breakdown__grid[data-v-28afff90] {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (max-width: 768px) {
+.bet-breakdown__grid[data-v-28afff90] {
+    grid-template-columns: 1fr;
+}
+}
+.bet-breakdown__item[data-v-28afff90] {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background-color: #f8f9fb;
+  border-left: 4px solid #dcdfe6;
+  position: relative;
+}
+.bet-breakdown__item--wide[data-v-28afff90] {
+  grid-column: span 2;
+}
+@media (max-width: 768px) {
+.bet-breakdown__item--wide[data-v-28afff90] {
+    grid-column: span 1;
+}
+}
+.bet-breakdown__label[data-v-28afff90] {
+  font-size: 12px;
+  color: #909399;
+  text-transform: uppercase;
+}
+.bet-breakdown__value[data-v-28afff90] {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 6px;
+  color: #303133;
+}
+.bet-breakdown__diff[data-v-28afff90] {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.bet-breakdown__diff.is-positive[data-v-28afff90] {
+  color: #67c23a;
+}
+.bet-breakdown__diff.is-negative[data-v-28afff90] {
+  color: #f56c6c;
+}
+.diff-control[data-v-28afff90] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.diff-control__title[data-v-28afff90] {
+  font-weight: 600;
+  color: #606266;
+}
+.diff-control__calculator[data-v-28afff90] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: #606266;
+}
+.diff-control__operand[data-v-28afff90] {
+  font-weight: 600;
+  color: #303133;
+}
+.diff-control__operator[data-v-28afff90] {
+  font-weight: 600;
+}
+.diff-control__expression[data-v-28afff90] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.diff-control__input-wrapper[data-v-28afff90] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.diff-control__calculator .el-input[data-v-28afff90] {
+  width: 120px;
+}
+.diff-control__result[data-v-28afff90] {
+  font-size: 16px;
+  color: #303133;
+}
+.bet-breakdown__item.is-meron[data-v-28afff90] {
+  border-color: #f56c6c;
+}
+.bet-breakdown__item.is-wala[data-v-28afff90] {
+  border-color: #409EFF;
+}
+.bet-breakdown__item.is-bdd[data-v-28afff90] {
+  border-color: #909399;
+}
+.bet-breakdown__item.is-diff[data-v-28afff90] {
+  border-color: #e6a23c;
+}
+.bet-breakdown__item.is-big[data-v-28afff90] {
+  border-color: #e6a23c;
+}
+.bet-breakdown__item.is-small[data-v-28afff90] {
+  border-color: #67c23a;
+}
+.bet-breakdown__item.is-odd[data-v-28afff90] {
+  border-color: #909399;
+}
+.bet-breakdown__item.is-even[data-v-28afff90] {
+  border-color: #409EFF;
+}
+.auto-odds-header[data-v-28afff90] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.auto-odds-header__info[data-v-28afff90] {
+  display: flex;
+  flex-direction: column;
+}
+.auto-odds-header__actions[data-v-28afff90] {
+  display: flex;
+  align-items: center;
+}
+.odds-trigger-note[data-v-28afff90] {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #909399;
+}
+.company-pnl[data-v-28afff90] {
+  margin-top: 10px;
+  padding: 15px;
+  border: 1px solid #ebeef5;
+  border-radius: 8px;
+  background-color: #fff;
+}
+.company-pnl__title[data-v-28afff90] {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #606266;
+}
+.company-pnl__grid[data-v-28afff90] {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.company-pnl__item[data-v-28afff90] {
+  flex: 1;
+  min-width: 200px;
+}
+.company-pnl__label[data-v-28afff90] {
+  font-size: 12px;
+  color: #a0a3ad;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.table-odds-form .el-input-number[data-v-28afff90] {
+  width: 100%;
+}
+.table-odds-note[data-v-28afff90] {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #909399;
+}
+.company-pnl__value[data-v-28afff90] {
+  font-size: 20px;
+  font-weight: 600;
+  color: #303133;
+}
+.company-pnl__value.is-positive[data-v-28afff90] {
+  color: #67c23a;
+}
+.company-pnl__value.is-negative[data-v-28afff90] {
+  color: #f56c6c;
+}

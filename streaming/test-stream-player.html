@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Stream Test Player</title>
+  <link href="lucky-admin/tcplayer/tcplayer.min.css" rel="stylesheet">
+  <style>
+    body { background: #1a1a2e; color: #fff; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+    h1 { margin-bottom: 10px; }
+    .input-group { margin: 8px 0; }
+    label { display: inline-block; width: 100px; }
+    input, select { width: 500px; padding: 6px; background: #2a2a3e; color: #fff; border: 1px solid #444; border-radius: 4px; }
+    button { margin: 10px 5px; padding: 8px 20px; background: #0078d4; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #005ea2; }
+    #player-container { margin-top: 20px; width: 800px; height: 450px; background: #000; }
+    .status { margin-top: 10px; color: #aaa; }
+    .urls { margin-top: 15px; font-size: 13px; color: #888; word-break: break-all; max-width: 800px; }
+  </style>
+</head>
+<body>
+  <h1>Stream Test Player (TCPlayer)</h1>
+
+  <div class="input-group">
+    <label>Pull Domain:</label>
+    <input id="domain" value="tcpull.trangchudangnhap.uk">
+  </div>
+  <div class="input-group">
+    <label>AppName:</label>
+    <input id="appName" value="luckystaging">
+  </div>
+  <div class="input-group">
+    <label>StreamName:</label>
+    <input id="streamName" value="teststream">
+  </div>
+  <div class="input-group">
+    <label>Pull Key:</label>
+    <input id="pullKey" value="KncApKEdf3ZByeyCf2nF">
+  </div>
+  <div class="input-group">
+    <label>Expire (hrs):</label>
+    <input id="expireHours" value="24" type="number">
+  </div>
+
+  <div>
+    <button onclick="play('flv')">Play FLV</button>
+    <button onclick="play('hls')">Play HLS</button>
+    <button onclick="play('webrtc')">Play WebRTC</button>
+  </div>
+
+  <div id="player-container">
+    <video id="player-container-video" preload="auto" playsinline webkit-playsinline></video>
+  </div>
+  <div class="status" id="status">Click a play button to start</div>
+  <div class="urls" id="urls"></div>
+
+  <script src="lucky-admin/tcplayer/libs/TXLivePlayer-1.3.5.min.js"></script>
+  <script src="lucky-admin/tcplayer/libs/hls.min.1.1.7.js"></script>
+  <script src="lucky-admin/tcplayer/libs/flv.min.1.6.4.js"></script>
+  <script src="lucky-admin/tcplayer/tcplayer.v5.3.3.min.js"></script>
+
+  <script>
+    let player = null;
+
+    function generateAuth() {
+      const key = document.getElementById('pullKey').value.trim();
+      if (!key) return '';
+      const streamName = document.getElementById('streamName').value.trim();
+      const expireHours = parseInt(document.getElementById('expireHours').value) || 24;
+      const expireTime = Math.floor(Date.now() / 1000) + (expireHours * 3600);
+      const hexTime = expireTime.toString(16);
+      const txSecret = md5(key + streamName + hexTime);
+      return `?txSecret=${txSecret}&txTime=${hexTime}`;
+    }
+
+    function buildUrl(type) {
+      const domain = document.getElementById('domain').value.trim();
+      const appName = document.getElementById('appName').value.trim();
+      const streamName = document.getElementById('streamName').value.trim();
+      const auth = generateAuth();
+
+      switch (type) {
+        case 'flv':
+          return `http://${domain}/${appName}/${streamName}.flv${auth}`;
+        case 'hls':
+          return `http://${domain}/${appName}/${streamName}.m3u8${auth}`;
+        case 'webrtc':
+          return `webrtc://${domain}/${appName}/${streamName}${auth}`;
+      }
+    }
+
+    function play(type) {
+      if (player) {
+        player.dispose();
+        player = null;
+        // Recreate video element after dispose
+        const container = document.getElementById('player-container');
+        container.innerHTML = '<video id="player-container-video" preload="auto" playsinline webkit-playsinline></video>';
+      }
+
+      const url = buildUrl(type);
+      document.getElementById('urls').textContent = 'URL: ' + url;
+      document.getElementById('status').textContent = `Loading ${type.toUpperCase()} stream...`;
+
+      player = TCPlayer('player-container-video', {
+        autoplay: true,
+        muted: true,
+        controls: true,
+        live: true,
+        width: 800,
+        height: 450,
+        licenseUrl: 'https://1386222356.sdk-license.com/license/v2/1386222356_1/v_cube.license',
+      });
+
+      player.src(url);
+
+      player.on('playing', () => {
+        document.getElementById('status').textContent = `${type.toUpperCase()} playing`;
+      });
+      player.on('error', (e) => {
+        document.getElementById('status').textContent = `Error: ${JSON.stringify(player.error())}`;
+      });
+    }
+
+    // Inline MD5
+    function md5(string){function e(a,b){var c,d,e,f,g;e=a&2147483648;f=b&2147483648;c=a&1073741824;d=b&1073741824;g=(a&1073741823)+(b&1073741823);return c&d?g^2147483648^e^f:c|d?g&1073741824?g^3221225472^e^f:g^1073741824^e^f:g^e^f}function f(a,b,c,d,f,g,h){a=e(a,e(e(b&c|~b&d,f),h));return e(a<<g|a>>>32-g,b)}function g(a,b,c,d,f,g,h){a=e(a,e(e(b&d|c&~d,f),h));return e(a<<g|a>>>32-g,b)}function h(a,b,c,d,f,g,h){a=e(a,e(e(b^c^d,f),h));return e(a<<g|a>>>32-g,b)}function i(a,b,c,d,f,g,h){a=e(a,e(e(c^(b|~d),f),h));return e(a<<g|a>>>32-g,b)}function j(a){var b="",c,d;for(d=0;3>=d;d++)c=a>>>8*d&255,b+="0123456789abcdef".charAt(c>>>4&15)+"0123456789abcdef".charAt(c&15);return b}var k=[],l,m,n,o,p,q,r,s;string=function(a){a=a.replace(/\r\n/g,"\n");for(var b="",c=0;c<a.length;c++){var d=a.charCodeAt(c);128>d?b+=String.fromCharCode(d):(127<d&&2048>d?b+=String.fromCharCode(d>>6|192):(b+=String.fromCharCode(d>>12|224),b+=String.fromCharCode(d>>6&63|128)),b+=String.fromCharCode(d&63|128))}return b}(string);k=function(a){var b,c=a.length;b=c+8;for(var d=16*((b-b%64)/64+1),e=Array(d-1),f=0,g=0;g<c;)b=(g-g%4)/4,f=g%4*8,e[b]=e[b]|a.charCodeAt(g)<<f,g++;e[(g-g%4)/4]=e[(g-g%4)/4]|128<<g%4*8;e[d-2]=c<<3;e[d-1]=c>>>29;return e}(string);p=1732584193;q=4023233417;r=2562383102;s=271733878;for(l=0;l<k.length;l+=16)m=p,n=q,o=r,a=s,p=f(p,q,r,s,k[l+0],7,3614090360),s=f(s,p,q,r,k[l+1],12,3905402710),r=f(r,s,p,q,k[l+2],17,606105819),q=f(q,r,s,p,k[l+3],22,3250441966),p=f(p,q,r,s,k[l+4],7,4118548399),s=f(s,p,q,r,k[l+5],12,1200080426),r=f(r,s,p,q,k[l+6],17,2821735955),q=f(q,r,s,p,k[l+7],22,4249261313),p=f(p,q,r,s,k[l+8],7,1770035416),s=f(s,p,q,r,k[l+9],12,2336552879),r=f(r,s,p,q,k[l+10],17,4294925233),q=f(q,r,s,p,k[l+11],22,2304563134),p=f(p,q,r,s,k[l+12],7,1804603682),s=f(s,p,q,r,k[l+13],12,4254626195),r=f(r,s,p,q,k[l+14],17,2792965006),q=f(q,r,s,p,k[l+15],22,1236535329),p=g(p,q,r,s,k[l+1],5,4129170786),s=g(s,p,q,r,k[l+6],9,3225465664),r=g(r,s,p,q,k[l+11],14,643717713),q=g(q,r,s,p,k[l+0],20,3921069994),p=g(p,q,r,s,k[l+5],5,3593408605),s=g(s,p,q,r,k[l+10],9,38016083),r=g(r,s,p,q,k[l+15],14,3634488961),q=g(q,r,s,p,k[l+4],20,3889429448),p=g(p,q,r,s,k[l+9],5,568446438),s=g(s,p,q,r,k[l+14],9,3275163606),r=g(r,s,p,q,k[l+3],14,4107603335),q=g(q,r,s,p,k[l+8],20,1163531501),p=g(p,q,r,s,k[l+13],5,2850285829),s=g(s,p,q,r,k[l+2],9,4243563512),r=g(r,s,p,q,k[l+7],14,1735328473),q=g(q,r,s,p,k[l+12],20,2368359562),p=h(p,q,r,s,k[l+5],4,4294588738),s=h(s,p,q,r,k[l+8],11,2272392833),r=h(r,s,p,q,k[l+11],16,1839030562),q=h(q,r,s,p,k[l+14],23,4259657740),p=h(p,q,r,s,k[l+1],4,2763975236),s=h(s,p,q,r,k[l+4],11,1272893353),r=h(r,s,p,q,k[l+7],16,4139469664),q=h(q,r,s,p,k[l+10],23,3200236656),p=h(p,q,r,s,k[l+13],4,681279174),s=h(s,p,q,r,k[l+0],11,3936430074),r=h(r,s,p,q,k[l+3],16,3572445317),q=h(q,r,s,p,k[l+6],23,76029189),p=h(p,q,r,s,k[l+9],4,3654602809),s=h(s,p,q,r,k[l+12],11,3873151461),r=h(r,s,p,q,k[l+15],16,530742520),q=h(q,r,s,p,k[l+2],23,3299628645),p=i(p,q,r,s,k[l+0],6,4096336452),s=i(s,p,q,r,k[l+7],10,1126891415),r=i(r,s,p,q,k[l+14],15,2878612391),q=i(q,r,s,p,k[l+5],21,4237533241),p=i(p,q,r,s,k[l+12],6,1700485571),s=i(s,p,q,r,k[l+3],10,2399980690),r=i(r,s,p,q,k[l+10],15,4293915773),q=i(q,r,s,p,k[l+1],21,2240044497),p=i(p,q,r,s,k[l+8],6,1873313359),s=i(s,p,q,r,k[l+15],10,4264355552),r=i(r,s,p,q,k[l+6],15,2734768916),q=i(q,r,s,p,k[l+13],21,1309151649),p=i(p,q,r,s,k[l+4],6,4149444226),s=i(s,p,q,r,k[l+11],10,3174756917),r=i(r,s,p,q,k[l+2],15,718787259),q=i(q,r,s,p,k[l+9],21,3951481745),p=e(p,m),q=e(q,n),r=e(r,o),s=e(s,a);return(j(p)+j(q)+j(r)+j(s)).toLowerCase()}
+  </script>
+</body>
+</html>

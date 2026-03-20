@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-Date -UFormat \"%y%m%d\")",
+      "Bash(mkdir:*)",
+      "Bash(node -e:*)",
+      "Bash(node scripts/seed-stores.js:*)",
+      "Bash(curl:*)",
+      "Bash(Get-Date -UFormat \"%H%M\")",
+      "Bash(cat:*)",
+      "Bash(powershell -Command:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

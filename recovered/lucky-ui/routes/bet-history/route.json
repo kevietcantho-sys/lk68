@@ -1,0 +1,41 @@
+{
+  "route": "/bet-history",
+  "appSegments": [
+    "(auth)",
+    "bet-history"
+  ],
+  "htmlFile": "routes/bet-history/index.html",
+  "txtFile": "routes/bet-history/index.txt",
+  "pageChunk": "app/(auth)/bet-history/page-464f98387bf3c5b9.js",
+  "pageMode": "chunk",
+  "layoutChunks": [
+    "app/(auth)/layout-3f0df3a8b1303d55.js",
+    "app/layout-55757711e55fa001.js"
+  ],
+  "errorChunk": "app/error-5ed68ff01b6103a2.js",
+  "cssFiles": [
+    "84fe0a4fea8e66ee.css",
+    "cce9751308007009.css",
+    "b0b5883274aaca07.css"
+  ],
+  "jsChunks": [
+    "f2ea63ac-99f01be5602a2692.js",
+    "8497-004812e730067d48.js",
+    "7232-a13e2df962ba5a30.js",
+    "6127-7507809f08a901d4.js",
+    "7136-b46b051f3f1324c9.js",
+    "8962-8e8535c092e35df0.js",
+    "2961-4cc88dab93da0b84.js",
+    "5574-5b799dde8b2e5d55.js",
+    "7606-c466a17a663723a2.js",
+    "app/(auth)/bet-history/page-464f98387bf3c5b9.js",
+    "8755-a5674006f7a7c790.js",
+    "226-8cda5c657d708fd5.js",
+    "2602-f87678a8fc226d68.js",
+    "3429-ed4cf3dbe3c05d43.js",
+    "4259-3ccf5e8aa0580686.js",
+    "app/(auth)/layout-3f0df3a8b1303d55.js",
+    "app/layout-55757711e55fa001.js",
+    "app/error-5ed68ff01b6103a2.js"
+  ]
+}

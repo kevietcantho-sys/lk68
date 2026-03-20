@@ -1,0 +1,113 @@
+{
+  "extractedAt": "2026-03-19T07:02:21.884Z",
+  "mode": "best-effort",
+  "notes": [
+    "This tree reconstructs a Next.js-like app/ structure from the shipped production bundles.",
+    "Interactive routes and layouts are emitted from webpack module factories inside the page/layout chunks.",
+    "Legal/static pages whose page chunks were empty are rebuilt from the embedded flight payload in index.txt.",
+    "The recovered files are source-like and editable, but not guaranteed to run without additional manual cleanup."
+  ],
+  "counts": {
+    "filesWritten": 39,
+    "layouts": 3,
+    "pages": 16
+  },
+  "pages": [
+    {
+      "appFile": "app/(auth)/(home)/page.js",
+      "pageChunk": "app/(auth)/(home)/page-f3b65b6c64982303.js",
+      "pageMode": "chunk",
+      "route": "/"
+    },
+    {
+      "appFile": "app/(auth)/bet-history/page.js",
+      "pageChunk": "app/(auth)/bet-history/page-464f98387bf3c5b9.js",
+      "pageMode": "chunk",
+      "route": "/bet-history"
+    },
+    {
+      "appFile": "app/(auth)/change-login-password/page.js",
+      "pageChunk": "app/(auth)/change-login-password/page-a9a43b246ab1e739.js",
+      "pageMode": "chunk",
+      "route": "/change-login-password"
+    },
+    {
+      "appFile": "app/(auth)/change-transaction-password/page.js",
+      "pageChunk": "app/(auth)/change-transaction-password/page-6be481d37a73b6fa.js",
+      "pageMode": "chunk",
+      "route": "/change-transaction-password"
+    },
+    {
+      "appFile": "app/(unauth)/cookie-policy/page.js",
+      "pageChunk": null,
+      "pageMode": "embedded-rsc",
+      "route": "/cookie-policy"
+    },
+    {
+      "appFile": "app/(auth)/deposit/page.js",
+      "pageChunk": "app/(auth)/deposit/page-b419e02e46930069.js",
+      "pageMode": "chunk",
+      "route": "/deposit"
+    },
+    {
+      "appFile": "app/(unauth)/deposit-success/page.js",
+      "pageChunk": "app/(unauth)/deposit-success/page-3d78334cf673e50b.js",
+      "pageMode": "chunk",
+      "route": "/deposit-success"
+    },
+    {
+      "appFile": "app/(auth)/game/page.js",
+      "pageChunk": "app/(auth)/game/page-45e1c6260136f04a.js",
+      "pageMode": "chunk",
+      "route": "/game"
+    },
+    {
+      "appFile": "app/(unauth)/privacy-policy/page.js",
+      "pageChunk": null,
+      "pageMode": "embedded-rsc",
+      "route": "/privacy-policy"
+    },
+    {
+      "appFile": "app/(auth)/profile/page.js",
+      "pageChunk": "app/(auth)/profile/page-36f6dc7aabd589a0.js",
+      "pageMode": "chunk",
+      "route": "/profile"
+    },
+    {
+      "appFile": "app/(unauth)/reset-password/page.js",
+      "pageChunk": "app/(unauth)/reset-password/page-9b1d8ebddfe64df3.js",
+      "pageMode": "chunk",
+      "route": "/reset-password"
+    },
+    {
+      "appFile": "app/(unauth)/signin/page.js",
+      "pageChunk": "app/(unauth)/signin/page-9eb339267a5b1e17.js",
+      "pageMode": "chunk",
+      "route": "/signin"
+    },
+    {
+      "appFile": "app/(unauth)/signup/page.js",
+      "pageChunk": "app/(unauth)/signup/page-9c095681a84ba77c.js",
+      "pageMode": "chunk",
+      "route": "/signup"
+    },
+    {
+      "appFile": "app/(unauth)/terms-conditions/page.js",
+      "pageChunk": null,
+      "pageMode": "embedded-rsc",
+      "route": "/terms-conditions"
+    },
+    {
+      "appFile": "app/(auth)/wallet/page.js",
+      "pageChunk": "app/(auth)/wallet/page-20fcf5db805a439a.js",
+      "pageMode": "chunk",
+      "route": "/wallet"
+    },
+    {
+      "appFile": "app/(auth)/withdraw/page.js",
+      "pageChunk": "app/(auth)/withdraw/page-dcb303b966739f43.js",
+      "pageMode": "chunk",
+      "route": "/withdraw"
+    }
+  ]
+}

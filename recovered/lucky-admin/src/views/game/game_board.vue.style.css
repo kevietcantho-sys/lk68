@@ -1,0 +1,116 @@
+.game-board-page[data-v-07acb06c] {
+  max-width: 480px;
+  margin: 0 auto;
+}
+.board-subtitle[data-v-07acb06c] {
+  font-size: 13px;
+  color: #909399;
+}
+.board-subtitle__id[data-v-07acb06c] {
+  margin-left: 6px;
+  color: #c0c4cc;
+}
+.board-table-select[data-v-07acb06c] {
+  min-width: 180px;
+}
+.board-panel[data-v-07acb06c] {
+  background: #f5f7fa;
+  border-radius: 16px;
+  padding: 16px 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.board-placeholder[data-v-07acb06c] {
+  margin-top: 80px;
+  text-align: center;
+  color: #909399;
+  font-size: 14px;
+}
+.board-placeholder--muted[data-v-07acb06c] {
+  margin-top: 0;
+}
+.board-row[data-v-07acb06c] {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px #ebeef5;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.board-row--meta[data-v-07acb06c] {
+  font-size: 18px;
+  font-weight: 600;
+  color: #303133;
+}
+.round-info[data-v-07acb06c] {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.round-label[data-v-07acb06c] {
+  font-size: 16px;
+  color: #63656f;
+}
+.round-value[data-v-07acb06c] {
+  font-size: 24px;
+}
+.board-row--status[data-v-07acb06c] {
+  justify-content: center;
+}
+.status-value[data-v-07acb06c] {
+  font-size: 22px;
+  font-weight: 700;
+  color: #303133;
+  text-transform: uppercase;
+}
+.status-value.is-betting[data-v-07acb06c] {
+  color: #f56c6c;
+}
+.status-value.is-running[data-v-07acb06c] {
+  color: #e6a23c;
+}
+.status-value.is-finished[data-v-07acb06c] {
+  color: #67c23a;
+}
+.status-value.is-cancelled[data-v-07acb06c] {
+  color: #909399;
+}
+.diff-stack[data-v-07acb06c] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.diff-stack__item[data-v-07acb06c] {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  color: #fff;
+}
+.diff-stack__item.is-hot[data-v-07acb06c] {
+  background: linear-gradient(180deg, #ff9080, #f56c6c);
+}
+.diff-stack__item.is-cool[data-v-07acb06c] {
+  background: linear-gradient(180deg, #6db5ff, #409eff);
+}
+.diff-stack__label[data-v-07acb06c] {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.diff-stack__sub[data-v-07acb06c] {
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+.diff-stack__value[data-v-07acb06c] {
+  font-size: 48px;
+  font-weight: 800;
+  margin-top: 45px;
+  margin-bottom: 25px;
+}

@@ -1,0 +1,153 @@
+.dashboard-container[data-v-106c86ed] {
+  padding: 0 20px;
+  min-height: 100vh;
+}
+.page-header[data-v-106c86ed] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.page-header h2[data-v-106c86ed] {
+  margin: 0;
+  font-size: 24px;
+  color: #303133;
+}
+.page-header .refresh-info[data-v-106c86ed] {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.page-header .refresh-info span[data-v-106c86ed] {
+  color: #909399;
+  font-size: 14px;
+}
+.section-title[data-v-106c86ed] {
+  font-size: 18px;
+  font-weight: bold;
+  color: #303133;
+  margin: 25px 0 15px 0;
+  padding-left: 10px;
+  border-left: 4px solid #409EFF;
+}
+.stat-card[data-v-106c86ed] {
+  transition: all 0.3s;
+}
+.stat-card[data-v-106c86ed]:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.stat-card[data-v-106c86ed] .el-card__body {
+  padding: 20px;
+}
+.stat-header[data-v-106c86ed] {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.stat-header .stat-icon[data-v-106c86ed] {
+  font-size: 24px;
+  margin-right: 10px;
+}
+.stat-header .stat-icon.user-icon[data-v-106c86ed] {
+  color: #409EFF;
+}
+.stat-header .stat-icon.active-icon[data-v-106c86ed] {
+  color: #67C23A;
+}
+.stat-header .stat-icon.betting-icon[data-v-106c86ed] {
+  color: #E6A23C;
+}
+.stat-header .stat-icon.online-icon[data-v-106c86ed] {
+  color: #36CFC9;
+}
+.stat-header .stat-icon.profit-icon[data-v-106c86ed] {
+  color: #F56C6C;
+}
+.stat-header .stat-icon.bet-icon[data-v-106c86ed] {
+  color: #909399;
+}
+.stat-header .stat-icon.deposit-icon[data-v-106c86ed] {
+  color: #67C23A;
+}
+.stat-header .stat-icon.withdraw-icon[data-v-106c86ed] {
+  color: #E6A23C;
+}
+.stat-header .stat-label[data-v-106c86ed] {
+  font-size: 14px;
+  color: #606266;
+  font-weight: 500;
+}
+.stat-content .stat-value[data-v-106c86ed] {
+  font-size: 24px;
+  font-weight: bold;
+  color: #303133;
+  margin-bottom: 8px;
+}
+.stat-content .stat-value.profit-positive[data-v-106c86ed] {
+  color: #67C23A;
+}
+.stat-content .stat-value.profit-negative[data-v-106c86ed] {
+  color: #F56C6C;
+}
+.stat-content .stat-sub-value[data-v-106c86ed] {
+  font-size: 14px;
+  color: #909399;
+  margin-bottom: 5px;
+}
+.stat-content .stat-compare[data-v-106c86ed] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #909399;
+}
+.stat-content .stat-compare .compare-up[data-v-106c86ed] {
+  color: #67C23A;
+  font-weight: 500;
+}
+.stat-content .stat-compare .compare-down[data-v-106c86ed] {
+  color: #F56C6C;
+  font-weight: 500;
+}
+.stat-content .stat-compare .compare-equal[data-v-106c86ed] {
+  color: #909399;
+}
+.amount-text[data-v-106c86ed] {
+  font-weight: 500;
+  color: #303133;
+}
+.profit-positive[data-v-106c86ed] {
+  color: #67C23A;
+  font-weight: 600;
+}
+.profit-negative[data-v-106c86ed] {
+  color: #F56C6C;
+  font-weight: 600;
+}
+.empty-data[data-v-106c86ed] {
+  text-align: center;
+  padding: 40px 0;
+  color: #909399;
+}
+.empty-data i[data-v-106c86ed] {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+.empty-data p[data-v-106c86ed] {
+  margin: 0;
+  font-size: 14px;
+}
+.el-row[data-v-106c86ed] {
+  margin-bottom: 20px;
+}
+@media (max-width: 768px) {
+.page-header[data-v-106c86ed] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+.stat-value[data-v-106c86ed] {
+    font-size: 24px !important;
+}
+}

@@ -1,0 +1,161 @@
+{
+  "extractedAt": "2026-03-19T07:02:21.863Z",
+  "mode": "best-effort",
+  "notes": [
+    "Recovered from a production Next.js static export.",
+    "No application source maps or sourceURL metadata were present, so this output is route-oriented rather than original source-oriented.",
+    "Each route folder contains the exported HTML, the RSC/flight text payload, and a manifest pointing at its page and shared chunks."
+  ],
+  "counts": {
+    "routes": 16,
+    "chunkFiles": 43,
+    "cssFiles": 3,
+    "filesWritten": 51
+  },
+  "routes": [
+    {
+      "route": "/",
+      "pageChunk": "app/(auth)/(home)/page-f3b65b6c64982303.js",
+      "pageMode": "chunk",
+      "layoutChunks": [
+        "app/(auth)/layout-3f0df3a8b1303d55.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    },
+    {
+      "route": "/bet-history",
+      "pageChunk": "app/(auth)/bet-history/page-464f98387bf3c5b9.js",
+      "pageMode": "chunk",
+      "layoutChunks": [
+        "app/(auth)/layout-3f0df3a8b1303d55.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    },
+    {
+      "route": "/change-login-password",
+      "pageChunk": "app/(auth)/change-login-password/page-a9a43b246ab1e739.js",
+      "pageMode": "chunk",
+      "layoutChunks": [
+        "app/(auth)/layout-3f0df3a8b1303d55.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    },
+    {
+      "route": "/change-transaction-password",
+      "pageChunk": "app/(auth)/change-transaction-password/page-6be481d37a73b6fa.js",
+      "pageMode": "chunk",
+      "layoutChunks": [
+        "app/(auth)/layout-3f0df3a8b1303d55.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    },
+    {
+      "route": "/cookie-policy",
+      "pageChunk": null,
+      "pageMode": "embedded-rsc",
+      "layoutChunks": [
+        "app/(unauth)/layout-2c74c31388c98309.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    },
+    {
+      "route": "/deposit",
+      "pageChunk": "app/(auth)/deposit/page-b419e02e46930069.js",
+      "pageMode": "chunk",
+      "layoutChunks": [
+        "app/(auth)/layout-3f0df3a8b1303d55.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    },
+    {
+      "route": "/deposit-success",
+      "pageChunk": "app/(unauth)/deposit-success/page-3d78334cf673e50b.js",
+      "pageMode": "chunk",
+      "layoutChunks": [
+        "app/(unauth)/layout-2c74c31388c98309.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    },
+    {
+      "route": "/game",
+      "pageChunk": "app/(auth)/game/page-45e1c6260136f04a.js",
+      "pageMode": "chunk",
+      "layoutChunks": [
+        "app/(auth)/layout-3f0df3a8b1303d55.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    },
+    {
+      "route": "/privacy-policy",
+      "pageChunk": null,
+      "pageMode": "embedded-rsc",
+      "layoutChunks": [
+        "app/(unauth)/layout-2c74c31388c98309.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    },
+    {
+      "route": "/profile",
+      "pageChunk": "app/(auth)/profile/page-36f6dc7aabd589a0.js",
+      "pageMode": "chunk",
+      "layoutChunks": [
+        "app/(auth)/layout-3f0df3a8b1303d55.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    },
+    {
+      "route": "/reset-password",
+      "pageChunk": "app/(unauth)/reset-password/page-9b1d8ebddfe64df3.js",
+      "pageMode": "chunk",
+      "layoutChunks": [
+        "app/(unauth)/layout-2c74c31388c98309.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    },
+    {
+      "route": "/signin",
+      "pageChunk": "app/(unauth)/signin/page-9eb339267a5b1e17.js",
+      "pageMode": "chunk",
+      "layoutChunks": [
+        "app/(unauth)/layout-2c74c31388c98309.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    },
+    {
+      "route": "/signup",
+      "pageChunk": "app/(unauth)/signup/page-9c095681a84ba77c.js",
+      "pageMode": "chunk",
+      "layoutChunks": [
+        "app/(unauth)/layout-2c74c31388c98309.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    },
+    {
+      "route": "/terms-conditions",
+      "pageChunk": null,
+      "pageMode": "embedded-rsc",
+      "layoutChunks": [
+        "app/(unauth)/layout-2c74c31388c98309.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    },
+    {
+      "route": "/wallet",
+      "pageChunk": "app/(auth)/wallet/page-20fcf5db805a439a.js",
+      "pageMode": "chunk",
+      "layoutChunks": [
+        "app/(auth)/layout-3f0df3a8b1303d55.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    },
+    {
+      "route": "/withdraw",
+      "pageChunk": "app/(auth)/withdraw/page-dcb303b966739f43.js",
+      "pageMode": "chunk",
+      "layoutChunks": [
+        "app/(auth)/layout-3f0df3a8b1303d55.js",
+        "app/layout-55757711e55fa001.js"
+      ]
+    }
+  ]
+}

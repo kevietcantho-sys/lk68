@@ -1,0 +1,11 @@
+{
+  "fragments": {
+    "render": false,
+    "script": true,
+    "style": false
+  },
+  "sourceUrls": [
+    "./src/views/redirect/index.vue?",
+    "./src/views/redirect/index.vue?./node_modules/cache-loader/dist/cjs.js??ref--13-0!./node_modules/babel-loader/lib!./node_modules/cache-loader/dist/cjs.js??ref--1-0!./node_modules/vue-loader/lib??vue-loader-options"
+  ]
+}
