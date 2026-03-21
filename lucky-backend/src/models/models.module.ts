@@ -42,6 +42,7 @@ import { Banner } from './Banner';
 import { TermsAgreement } from './TermsAgreement';
 import { TermsAgreementTranslation } from './TermsAgreementTranslation';
 import { TableBetOption } from './TableBetOption';
+import { RoundResultAdjustment } from './RoundResultAdjustment';
 
 @Global()
 @Module({
@@ -89,6 +90,7 @@ import { TableBetOption } from './TableBetOption';
       Banner,
       TermsAgreement,
       TermsAgreementTranslation,
+      RoundResultAdjustment,
     ]),
   ],
   providers: [],

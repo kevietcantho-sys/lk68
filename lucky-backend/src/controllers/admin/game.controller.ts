@@ -12,6 +12,7 @@ import { AuthAdmin, AuthUser } from 'src/decorators';
 import { GameService } from 'src/services/game.service';
 import { LiveService } from 'src/services/live.service';
 import { PubSubService } from 'src/pubsub/pubsub.service';
+import { ApiConfigService } from 'src/shared/api-config.service';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, Like, In } from 'typeorm';
 import { BetOption } from 'src/models/BetOption';
@@ -21,7 +22,7 @@ import { Table } from 'src/models/Table';
 import { UserBet } from 'src/models/UserBet';
 import { LiveRoom } from 'src/models/LiveRoom';
 import { LiveRoomType } from 'src/constants/LiveRoomType';
-import { generateRandomLetter } from 'src/utils/randomCode';
+import { generateRandomCode, generateRandomLetter } from 'src/utils/randomCode';
 import { AdminLogService } from 'src/services/adminLog.service';
 import { IpAddress } from 'src/utils/ipAddress';
 import { Admin } from 'src/models/Admin';
@@ -29,6 +30,7 @@ import { GameRoundStatus } from 'src/constants/GameRoundStatus';
 import { GameTypeCode } from 'src/constants/GameTypeCode';
 import { I18nService } from 'nestjs-i18n';
 import { APIException } from 'src/exceptions';
+import { RoundResultAdjustment } from 'src/models/RoundResultAdjustment';
 
 @Controller('/admin/game')
 export class AdminGameController {
@@ -40,6 +42,7 @@ export class AdminGameController {
     private readonly pubsub: PubSubService,
     private readonly adminLogService: AdminLogService,
     private readonly i18n: I18nService,
+    private readonly configService: ApiConfigService,
     @InjectRepository(BetOption)
     private readonly betOptionRepository: Repository<BetOption>,
     @InjectRepository(TableBetOption)
@@ -52,6 +55,8 @@ export class AdminGameController {
     private readonly liveRoomRepository: Repository<LiveRoom>,
     @InjectRepository(UserBet)
     private readonly userBetRepository: Repository<UserBet>,
+    @InjectRepository(RoundResultAdjustment)
+    private readonly roundResultAdjustmentRepository: Repository<RoundResultAdjustment>,
   ) {}
 
   /**
@@ -81,6 +86,40 @@ export class AdminGameController {
       order: { id: 'DESC' },
     });
     return tables;
+  }
+
+  /**
+   * Get API Key for a table
+   */
+  @Get('/tables/api-key')
+  @AuthAdmin()
+  async getTableApiKey(@Query() query: any) {
+    const { id } = query;
+    const table = await this.tableRepository.findOne({ where: { id: Number(id) } });
+    if (!table) {
+      throw new APIException(this.i18n.t('common.not_found'));
+    }
+    if (!table.api_key) {
+      table.api_key = generateRandomCode(48);
+      await this.tableRepository.save(table);
+    }
+    return { apiKey: table.api_key };
+  }
+
+  /**
+   * Reset API Key for a table
+   */
+  @Post('/tables/reset-api-key')
+  @AuthAdmin()
+  async resetTableApiKey(@Body() body: any) {
+    const { id } = body;
+    const table = await this.tableRepository.findOne({ where: { id: Number(id) } });
+    if (!table) {
+      throw new APIException(this.i18n.t('common.not_found'));
+    }
+    table.api_key = generateRandomCode(48);
+    await this.tableRepository.save(table);
+    return { apiKey: table.api_key };
   }
 
   /**
@@ -132,7 +171,10 @@ export class AdminGameController {
       relations: ['gameType', 'betOptions', 'liveRooms', 'tableBetOptions', 'tableBetOptions.betOption'],
     });
     if (table.liveRooms) {
-      table.liveRooms = table.liveRooms.filter(liveRoom => liveRoom.status === 1);
+      const licenseUrl = this.configService.tcliveConfig.liveLicenseUrl;
+      table.liveRooms = table.liveRooms
+        .filter(liveRoom => liveRoom.status === 1)
+        .map(room => { room.tc_live_license_url = licenseUrl; return room; });
     }
 
     return table;
@@ -249,15 +291,25 @@ export class AdminGameController {
     @Request() req: any,
     @IpAddress() clientIp: string,
   ) {
-    const { id, status } = body;
+    const { id, online_status, status } = body;
 
     const table = await this.tableRepository.findOne({ where: { id } });
     if (!table) {
       throw new APIException(this.i18n.t('common.errors.table_not_found'));
     }
 
+    // Handle both online_status and status fields
+    if (online_status !== undefined) {
+      table.online_status = online_status;
+    }
+    if (status !== undefined) {
+      table.status = status;
+    }
+
+    const effectiveOnlineStatus = online_status ?? table.online_status;
+
     // 如果要设置为下线状态（0），检查是否有进行中或未完成的回合
-    if (status === 0) {
+    if (effectiveOnlineStatus === 0) {
       const activeRound = await this.gameRoundRepository.findOne({
         where: {
           table_id: id,
@@ -270,7 +322,6 @@ export class AdminGameController {
       }
     }
 
-    table.status = status;
     await this.tableRepository.save(table);
 
     await this.adminLogService.saveLog(
@@ -293,9 +344,9 @@ export class AdminGameController {
       topic: 'table_status_changed',
       data: {
         tableId: id,
-        status: table.status,
+        online_status: table.online_status,
         message:
-          table.status === 0 ? '桌子已下线' :
+          table.online_status === 0 ? '桌子已下线' :
           '桌子已上线',
       },
     });
@@ -1478,5 +1529,35 @@ export class AdminGameController {
       limit: Number(limit),
       totalPages: Math.ceil(total / limit),
     };
+  }
+
+  /**
+   * 获取结果调整列表
+   */
+  @Get('/result-adjustments')
+  @AuthAdmin()
+  async getResultAdjustments(@Query() query: any) {
+    const { page = 1, limit = 5, tableId, roundNumber, status } = query;
+    const skip = (Number(page) - 1) * Number(limit);
+
+    const qb = this.roundResultAdjustmentRepository.createQueryBuilder('adj')
+      .leftJoinAndSelect('adj.round', 'round')
+      .orderBy('adj.created_at', 'DESC')
+      .skip(skip)
+      .take(Number(limit));
+
+    if (tableId) {
+      qb.andWhere('round.table_id = :tableId', { tableId: Number(tableId) });
+    }
+    if (roundNumber) {
+      qb.andWhere('round.round_number = :roundNumber', { roundNumber });
+    }
+    if (status) {
+      qb.andWhere('adj.status = :status', { status });
+    }
+
+    const [data, total] = await qb.getManyAndCount();
+
+    return { data, total };
   }
 }

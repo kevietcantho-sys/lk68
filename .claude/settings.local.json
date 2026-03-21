@@ -8,7 +8,9 @@
       "Bash(curl:*)",
       "Bash(Get-Date -UFormat \"%H%M\")",
       "Bash(cat:*)",
-      "Bash(powershell -Command:*)"
+      "Bash(powershell -Command:*)",
+      "Bash(grep -oP \"\"https?://[^\"\"]*api[^\"\"]*\"\" /Users/lebuuliem/works/local/lk68/lucky-ui/_next/static/chunks/5166-a1101d2677767f98.js)",
+      "Bash(grep -oP \"\"https?://[^\"\"]*\"\" /Users/lebuuliem/works/local/lk68/lucky-admin/js/app.js)"
     ],
     "deny": [],
     "ask": []

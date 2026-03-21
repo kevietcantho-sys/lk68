@@ -19,8 +19,11 @@ import { User } from 'src/models/User';
 import { BetOption } from 'src/models/BetOption';
 import { GameService } from 'src/services/game.service';
 import { GameRound } from 'src/models/GameRound';
+import { GameTypeCode } from 'src/constants/GameTypeCode';
 import { UserBet } from 'src/models/UserBet';
 import { I18nService, I18nContext } from 'nestjs-i18n';
+import { Admin } from 'src/models/Admin';
+import { ApiConfigService } from 'src/shared/api-config.service';
 import os from 'os';
 
 interface WebsocketMessage {
@@ -40,8 +43,9 @@ interface ClientSubscription {
 }
 
 const SubscriptionTopics = [
-  'table',       // 游戏桌子
-  'user'         // 用户个人
+  'table',           // 游戏桌子
+  'table_control',   // 管理员控制
+  'user'             // 用户个人
 ];
 
 @WebSocketGateway()
@@ -64,6 +68,7 @@ export class WebsocketGateway
     private readonly jwtService: JwtService,
     private readonly gameService: GameService,
     private readonly i18n: I18nService,
+    private readonly configService: ApiConfigService,
     @InjectRepository(Table)
     private readonly tableRepository: Repository<Table>,
     @InjectRepository(UserWallet)
@@ -76,6 +81,8 @@ export class WebsocketGateway
     private readonly gameRoundRepository: Repository<GameRound>,
     @InjectRepository(UserBet)
     private readonly userBetRepository: Repository<UserBet>,
+    @InjectRepository(Admin)
+    private readonly adminRepository: Repository<Admin>,
   ) {
     this.instanceId = this.resolveInstanceId();
     this.userChannel = this.pubsub.getUserChannel(this.instanceId);
@@ -180,7 +187,7 @@ export class WebsocketGateway
         const clientId = this.findClientId(client);
         const clientSubscription = this.clients.get(clientId);
 
-        const whietlist = ['login','ping','unsubscribe'];
+        const whietlist = ['login','admin_login','ping','unsubscribe'];
         if (!clientSubscription.authenticated && !whietlist.includes(type)) {
           this.sendError(client, 'NOT_AUTHENTICATED', 'common.websocket.not_authenticated', type);
           return;
@@ -189,6 +196,9 @@ export class WebsocketGateway
         switch (type) {
           case 'login':
             this.handleLogin(client, message);
+            break;
+          case 'admin_login':
+            this.handleAdminLogin(client, message);
             break;
           case 'subscribe':
             this.handleSubscribe(client, message);
@@ -201,6 +211,19 @@ export class WebsocketGateway
             break;
           case 'place_bet':
             this.handlePlaceBet(client, message);
+            break;
+          case 'admin_create_round':
+          case 'admin_start_betting':
+          case 'admin_stop_betting':
+          case 'admin_stop_betting_soon':
+          case 'admin_extend_betting_time':
+          case 'admin_pause_round':
+          case 'admin_resume_round':
+          case 'admin_set_cockfight_result':
+          case 'admin_set_sicbo_result':
+          case 'admin_cancel_round':
+          case 'admin_update_round_bet_options':
+            this.handleAdminAction(client, message);
             break;
           default:
             this.sendError(client, 'UNKNOWN_MESSAGE_TYPE', 'common.websocket.unknown_message_type', type);
@@ -324,6 +347,232 @@ export class WebsocketGateway
   }
 
   /**
+   * 处理管理员登录认证
+   */
+  async handleAdminLogin(client: WebSocket, message: WebsocketMessage) {
+    try {
+      const { token } = message.data;
+
+      if (!token) {
+        this.sendError(client, 'INVALID_TOKEN', 'common.websocket.invalid_token', 'admin_login');
+        return;
+      }
+
+      let payload: any;
+      try {
+        payload = this.jwtService.verify(token);
+      } catch (err) {
+        this.sendError(client, 'INVALID_TOKEN', 'common.websocket.token_expired', 'admin_login');
+        return;
+      }
+
+      const adminId = payload.id || payload.userId || payload.sub;
+
+      if (!adminId) {
+        this.sendError(client, 'INVALID_TOKEN', 'common.websocket.token_missing_user_id', 'admin_login');
+        return;
+      }
+
+      const admin = await this.adminRepository.findOne({
+        where: { id: adminId }
+      });
+
+      if (!admin) {
+        this.sendError(client, 'USER_NOT_FOUND', 'common.websocket.user_not_found', 'admin_login');
+        return;
+      }
+
+      const clientId = this.findClientId(client);
+      if (!clientId) {
+        this.sendError(client, 'CLIENT_NOT_FOUND', 'common.websocket.client_not_found', 'admin_login');
+        return;
+      }
+
+      const clientSubscription = this.clients.get(clientId);
+      if (!clientSubscription) {
+        this.sendError(client, 'CLIENT_NOT_FOUND', 'common.websocket.client_not_found', 'admin_login');
+        return;
+      }
+
+      clientSubscription.userId = adminId;
+      clientSubscription.authenticated = true;
+      clientSubscription.username = admin.username;
+
+      this.logger.debug(`Admin logged in: ${admin.username} (${adminId}), clientId: ${clientId}`);
+
+      this.sendToClient(client, {
+        type: 'admin_login_success',
+        data: {
+          userId: adminId,
+          username: admin.username,
+        },
+      });
+    } catch (err) {
+      this.logger.error('Admin login error:', err);
+      this.sendError(client, 'LOGIN_ERROR', 'common.websocket.login_error', 'admin_login');
+    }
+  }
+
+  /**
+   * 处理管理员游戏操作
+   */
+  async handleAdminAction(client: WebSocket, message: WebsocketMessage) {
+    const clientId = this.findClientId(client);
+    const clientSubscription = this.clients.get(clientId);
+    const { type, data } = message;
+
+    try {
+      let result: any;
+      let tableId: number;
+
+      switch (type) {
+        case 'admin_create_round': {
+          const round = await this.gameService.createGameRound({
+            tableId: data.tableId,
+            gameTypeCode: data.gameTypeCode,
+          });
+          tableId = data.tableId;
+          result = round;
+
+          // Sicbo auto-starts betting on creation, notify users betting is open
+          if (data.gameTypeCode === GameTypeCode.SICBO) {
+            this.pubsub.publish(this.tablePubsubKey, {
+              userId: 0,
+              subscriptionId: `table:${tableId}`,
+              topic: 'betting_started',
+              data: round,
+            });
+          }
+          break;
+        }
+        case 'admin_start_betting': {
+          const round = await this.gameService.startBetting(data.id, data.duration);
+          tableId = round.table_id;
+          result = round;
+          break;
+        }
+        case 'admin_stop_betting': {
+          const round = await this.gameService.stopBetting(data.id);
+          tableId = round.table_id;
+          result = round;
+          break;
+        }
+        case 'admin_stop_betting_soon': {
+          // Broadcast stop betting soon notification
+          const stopSoonRound = await this.gameRoundRepository.findOne({ where: { id: data.id } });
+          if (stopSoonRound) {
+            tableId = stopSoonRound.table_id;
+            this.pubsub.publish(this.tablePubsubKey, {
+              userId: 0,
+              subscriptionId: `table:${tableId}`,
+              topic: 'stop_betting_soon',
+              data: { roundId: data.id },
+            });
+          }
+          result = { success: true };
+          break;
+        }
+        case 'admin_extend_betting_time': {
+          const extendRound = await this.gameRoundRepository.findOne({ where: { id: data.id } });
+          if (extendRound) {
+            tableId = extendRound.table_id;
+            this.pubsub.publish(this.tablePubsubKey, {
+              userId: 0,
+              subscriptionId: `table:${tableId}`,
+              topic: 'extend_betting_time',
+              data: { roundId: data.id, duration: data.duration },
+            });
+          }
+          result = { success: true };
+          break;
+        }
+        case 'admin_pause_round': {
+          const round = await this.gameService.pauseRound(data.id);
+          tableId = round.table_id;
+          result = round;
+          break;
+        }
+        case 'admin_resume_round': {
+          const round = await this.gameService.resumeRound(data.id);
+          tableId = round.table_id;
+          result = round;
+          break;
+        }
+        case 'admin_set_cockfight_result': {
+          const cfResult = await this.gameService.setCockfightResult(data);
+          const cfRound = await this.gameRoundRepository.findOne({ where: { id: data.roundId } });
+          tableId = cfRound?.table_id;
+          result = { ...cfRound, cockfightResult: cfResult };
+          break;
+        }
+        case 'admin_set_sicbo_result': {
+          const sbResult = await this.gameService.setSicboResult(data);
+          const sbRound = await this.gameRoundRepository.findOne({ where: { id: data.roundId } });
+          tableId = sbRound?.table_id;
+          result = { ...sbRound, sicboResult: sbResult };
+          break;
+        }
+        case 'admin_cancel_round': {
+          await this.gameService.cancelRound(data.id, data.reason);
+          const cancelRound = await this.gameRoundRepository.findOne({ where: { id: data.id } });
+          tableId = cancelRound?.table_id;
+          result = { success: true };
+          break;
+        }
+        case 'admin_update_round_bet_options': {
+          result = await this.gameService.updateRoundBetOptions(data.roundId, data.updates);
+          const optRound = await this.gameRoundRepository.findOne({ where: { id: data.roundId } });
+          tableId = optRound?.table_id;
+          break;
+        }
+      }
+
+      // Send success response to admin
+      this.sendToClient(client, {
+        type: `${type}_success`,
+        data: result,
+      });
+
+      // Broadcast to table_control subscribers (admin)
+      if (tableId) {
+        this.broadcastToSubscribers(0, `table_control:${tableId}`, `${type}_success`, result);
+
+        // Broadcast to table subscribers (user UI) for actions that affect game state
+        const userTopicMap: Record<string, string> = {
+          'admin_create_round': 'round_created',
+          'admin_start_betting': 'betting_started',
+          'admin_stop_betting': 'betting_stopped',
+          'admin_pause_round': 'round_pause',
+          'admin_resume_round': 'round_pause',
+          'admin_set_cockfight_result': 'game_result',
+          'admin_set_sicbo_result': 'game_result',
+          'admin_cancel_round': 'round_cancelled',
+        };
+        const userTopic = userTopicMap[type];
+        if (userTopic) {
+          this.pubsub.publish(this.tablePubsubKey, {
+            userId: 0,
+            subscriptionId: `table:${tableId}`,
+            topic: userTopic,
+            data: result,
+          });
+        }
+      }
+
+    } catch (err) {
+      this.logger.error(`Admin action ${type} error:`, err);
+      this.sendToClient(client, {
+        type: 'error',
+        data: {
+          code: 'ADMIN_ACTION_ERROR',
+          message: err.message || 'Operation failed',
+          requestType: type,
+        },
+      });
+    }
+  }
+
+  /**
    * 处理订阅桌子
    */
   async handleSubscribe(client: WebSocket, message: WebsocketMessage) {
@@ -335,7 +584,7 @@ export class WebsocketGateway
 
     const { topic, data } = message;
 
-    if (topic !== 'table') {
+    if (topic !== 'table' && topic !== 'table_control') {
       this.sendError(client, 'INVALID_TOPIC', 'common.websocket.invalid_topic', 'subscribe');
       return;
     }
@@ -347,7 +596,7 @@ export class WebsocketGateway
       return;
     }
 
-    const subscriptionId = `table:${tableId}`;
+    const subscriptionId = `${topic}:${tableId}`;
 
     // 检查是否已订阅
     const clientSubscription = this.clients.get(clientId);
@@ -360,12 +609,20 @@ export class WebsocketGateway
     try {
       const table = await this.tableRepository.findOne({
         where: { id: tableId },
-        relations: ['betOptions']
+        relations: ['betOptions', 'liveRooms']
       });
 
       if (!table) {
         this.sendError(client, 'TABLE_NOT_FOUND', 'common.websocket.table_not_found', 'subscribe');
         return;
+      }
+
+      // Filter active live rooms and populate license URL
+      if (table.liveRooms) {
+        const licenseUrl = this.configService.tcliveConfig.liveLicenseUrl;
+        table.liveRooms = table.liveRooms
+          .filter(room => room.status === 1)
+          .map(room => { room.tc_live_license_url = licenseUrl; return room; });
       }
 
       // 添加订阅
@@ -395,13 +652,13 @@ export class WebsocketGateway
       // 发送订阅成功响应
       this.sendToClient(client, {
         type: 'subscribed',
-        topic: 'table',
+        topic,
         subscriptionId,
         data: {
           tableInfo: table,
           currentRound,
           userBets,
-          balance: wallet.balance,
+          balance: wallet?.balance ?? 0,
         },
       });
     } catch (err) {
@@ -421,7 +678,7 @@ export class WebsocketGateway
 
     const { topic, data } = message;
 
-    if (topic !== 'table') {
+    if (topic !== 'table' && topic !== 'table_control') {
       return;
     }
 
@@ -431,7 +688,7 @@ export class WebsocketGateway
       return;
     }
 
-    const subscriptionId = `table:${tableId}`;
+    const subscriptionId = `${topic}:${tableId}`;
 
     const clientSubscription = this.clients.get(clientId);
 

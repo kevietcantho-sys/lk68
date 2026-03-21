@@ -40,8 +40,14 @@ export class Table {
   @Column({ type: 'tinyint', default: 1, comment: 'Status: 0=online, 1=offline' })
   status: number;
 
+  @Column({ type: 'tinyint', default: 0, comment: 'Online status: 0=offline, 1=online' })
+  online_status: number;
+
   @Column({ type: 'tinyint', default: 0, comment: 'Soft delete: 0=not deleted, 1=deleted' })
   is_deleted: number;
+
+  @Column({ length: 64, nullable: true, comment: 'API Key for external integration' })
+  api_key: string;
 
   @CreateDateColumn()
   created_at: Date;

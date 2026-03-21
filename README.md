@@ -108,9 +108,27 @@ pm2 start ecosystem.config.js
 bash deploy.sh
 ```
 
+### Frontend Configuration
+
+Both `lucky-ui/` and `lucky-admin/` are pre-built static exports. Runtime constants (API URL, WebSocket URL) are defined in a `config.js` file at the root of each frontend directory, loaded before the app bundles.
+
+| File | Constants |
+|------|-----------|
+| `lucky-ui/config.js` | `API_URL` (backend API), `WS_URL` (WebSocket) |
+| `lucky-admin/config.js` | `API_URL` (admin API), `WS_URL` (WebSocket) |
+
+To point a frontend at a different backend, edit its `config.js`:
+
+```js
+window.__APP_CONFIG__ = {
+  API_URL: "https://your-api-domain.com",
+  WS_URL: "wss://your-api-domain.com",
+};
+```
+
 ### Frontend Serving
 
-Both `lucky-ui/` and `lucky-admin/` are pre-built static exports. Serve them with any static file server or Nginx:
+Serve with any static file server or Nginx:
 
 ```nginx
 # Example Nginx config

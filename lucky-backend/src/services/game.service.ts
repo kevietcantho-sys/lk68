@@ -194,6 +194,14 @@ export class GameService {
       }
 
       this.logger.log(`为桌子 ${createData.tableId} 创建新游戏回合: ${roundNumber}`);
+
+      // Sicbo: auto-start betting on round creation
+      if (createData.gameTypeCode === GameTypeCode.SICBO) {
+        savedRound.status = GameRoundStatus.BETTING;
+        await manager.save(GameRound, savedRound);
+        this.logger.log(`Sicbo round ${savedRound.id} auto-started betting`);
+      }
+
       return savedRound;
     });
   }

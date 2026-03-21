@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//etc/nginx/sites-enabled/**)",
+      "Read(//etc/nginx/conf.d/**)",
+      "Read(//opt/homebrew/etc/nginx/servers/**)",
+      "Read(//etc/**)",
+      "Bash(for type:*)",
+      "Bash(do echo:*)"
+    ]
+  }
+}
