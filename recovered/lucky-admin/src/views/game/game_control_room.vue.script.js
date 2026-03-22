@@ -632,13 +632,15 @@ __webpack_require__.r(__webpack_exports__);
         this.rounds = response.data.data || [];
         this.roundsLoading = false;
 
-        // Update currentRound to the first active round (not cancelled or finished)
-        // const activeRound = this.rounds.find(r => r.status !== 'cancelled' && r.status !== 'finished');
-        // if (activeRound) {
-        //   this.currentRound = activeRound;
-        // } else {
-        //   this.currentRound = null;
-        // }
+        // Set currentRound from API response (fallback for WebSocket race condition)
+        if (response.data.currentRound) {
+          this.currentRound = response.data.currentRound;
+        } else if (!this.currentRound) {
+          var activeRound = this.rounds.find(function(r) { return r.status !== 'cancelled' && r.status !== 'finished'; });
+          if (activeRound) {
+            this.currentRound = activeRound;
+          }
+        }
 
         // Reset Dice Recognition
         this.diceRecognition = {

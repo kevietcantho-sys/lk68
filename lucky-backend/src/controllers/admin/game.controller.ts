@@ -567,8 +567,15 @@ export class AdminGameController {
       take: limit,
     });
 
+    // Include currentRound (active round) so frontend doesn't depend solely on WebSocket
+    let currentRound = null;
+    if (tableId) {
+      currentRound = await this.gameService.getLastActiveRound(Number(tableId));
+    }
+
     return {
       data: rounds,
+      currentRound,
       total,
       page: Number(page),
       limit: Number(limit),
