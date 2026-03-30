@@ -1,0 +1,14 @@
+export { createAdminAuthApi } from './auth';
+export { createAdminUsersApi } from './users';
+export { createAdminWalletApi } from './wallet';
+export { createAdminGameApi } from './game';
+export { createAdminDashboardApi } from './dashboard';
+export { createAdminReportApi } from './report';
+export { createAdminAnnouncementApi } from './announcement';
+export { createAdminBannerApi } from './banner';
+export { createAdminTermsApi } from './terms';
+export { createAdminCustomerServiceApi } from './customer-service';
+export { createAdminRoleApi } from './role';
+export { createAdminAdminApi } from './admin';
+export { createAdminConfigApi } from './config';
+export { createAdminLogApi } from './log';

@@ -6,10 +6,19 @@ A full-stack online gaming/betting platform with live streaming capabilities.
 
 ```
 lk68/
-├── lucky-backend/    # NestJS API server (TypeScript)
-├── lucky-ui/         # Next.js user-facing frontend (pre-built static export)
-├── lucky-admin/      # Vue.js admin dashboard (pre-built static export)
-└── docs/             # Project documentation
+├── apps/
+│   ├── api-rest/       # NestJS API server (TypeScript) — moved from lucky-backend/
+│   ├── web-user/       # Next.js 15 user-facing frontend (NextUI + Tailwind)
+│   └── web-admin/      # Next.js 15 admin dashboard (shadcn/ui + Tailwind)
+├── packages/
+│   ├── types/          # @lk68/types — shared TypeScript types
+│   ├── api-client/     # @lk68/api-client — typed HTTP + WebSocket client
+│   ├── ui/             # @lk68/ui — shared hooks, providers, components
+│   └── config/         # @lk68/config — shared tailwind, eslint, tsconfig
+├── lucky-backend/      # [Legacy] Original NestJS backend
+├── lucky-ui/           # [Legacy] Pre-built Next.js static export
+├── lucky-admin/        # [Legacy] Pre-built Vue.js static export
+└── docs/               # Project documentation
 ```
 
 ## Architecture Overview

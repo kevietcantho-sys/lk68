@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.bg-btn-gradient {
+  background: linear-gradient(128deg, #e6d495, #442e18 50%, #b47e42);
+}
+
+.gradient-text-tr {
+  background: linear-gradient(
+    207deg,
+    #925200,
+    #f3de61 29%,
+    #ffebb5 50%,
+    #f4dc61 70%,
+    #8c6e47
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

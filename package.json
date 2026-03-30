@@ -1,0 +1,18 @@
+{
+  "name": "lk68",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "dev:web": "turbo run dev --filter=@lk68/web-user",
+    "dev:admin": "turbo run dev --filter=@lk68/web-admin",
+    "dev:api": "turbo run dev --filter=@lk68/api-rest",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2"
+  },
+  "packageManager": "pnpm@10.7.0"
+}

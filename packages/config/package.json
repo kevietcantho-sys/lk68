@@ -1,0 +1,6 @@
+{
+  "name": "@lk68/config",
+  "version": "0.0.1",
+  "private": true,
+  "files": ["*.ts", "*.json", "*.js"]
+}
