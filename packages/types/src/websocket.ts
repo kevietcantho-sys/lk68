@@ -198,6 +198,11 @@ export interface WsExtendBettingTimePayload {
   duration: number;
 }
 
+export interface WsMessage {
+  type: string;
+  [key: string]: unknown;
+}
+
 export interface WsServerMessage {
   type: string;
   topic?: string;

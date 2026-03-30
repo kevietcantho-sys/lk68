@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
   Users,
@@ -38,92 +38,96 @@ import {
   UserCog,
   ClipboardList,
   Wrench,
-} from "lucide-react";
-import { useState } from "react";
-import { cn } from "@/lib/utils";
+} from 'lucide-react';
+import { useState } from 'react';
+import { cn } from '@/lib/utils';
+import { useAdminStore, hasPermission } from '@/stores/admin';
 
 interface MenuItem {
   label: string;
   href: string;
   icon: React.ReactNode;
+  permission?: string;
 }
 
 interface MenuGroup {
   label: string;
   icon: React.ReactNode;
+  permission?: string;
   items: MenuItem[];
 }
 
 const menuGroups: MenuGroup[] = [
   {
-    label: "User Management",
+    label: 'User Management',
     icon: <Users className="h-4 w-4" />,
     items: [
-      { label: "User List", href: "/user/list", icon: <UserCircle className="h-4 w-4" /> },
-      { label: "User Insights", href: "/user/insights", icon: <Eye className="h-4 w-4" /> },
-      { label: "Wallets", href: "/user/wallets", icon: <CreditCard className="h-4 w-4" /> },
-      { label: "Login Logs", href: "/user/login-logs", icon: <ScrollText className="h-4 w-4" /> },
+      { label: 'User List', href: '/user/list', icon: <UserCircle className="h-4 w-4" />, permission: 'user.user_list' },
+      { label: 'User Insights', href: '/user/insights', icon: <Eye className="h-4 w-4" />, permission: 'user.user_insights' },
+      { label: 'Wallets', href: '/user/wallets', icon: <CreditCard className="h-4 w-4" />, permission: 'user.user_wallet' },
+      { label: 'Login Logs', href: '/user/login-logs', icon: <ScrollText className="h-4 w-4" />, permission: 'user.login_logs' },
     ],
   },
   {
-    label: "Game Management",
+    label: 'Game Management',
     icon: <Gamepad2 className="h-4 w-4" />,
     items: [
-      { label: "Tables", href: "/game/tables", icon: <Table2 className="h-4 w-4" /> },
-      { label: "Rounds", href: "/game/rounds", icon: <Dice5 className="h-4 w-4" /> },
-      { label: "Board", href: "/game/board", icon: <Monitor className="h-4 w-4" /> },
-      { label: "Control Room", href: "/game/control-room", icon: <SlidersHorizontal className="h-4 w-4" /> },
-      { label: "Result Adjustment", href: "/game/result-adjustment", icon: <Target className="h-4 w-4" /> },
-      { label: "Bet Options", href: "/game/bet-options", icon: <ListChecks className="h-4 w-4" /> },
-      { label: "User Bets", href: "/game/user-bets", icon: <DollarSign className="h-4 w-4" /> },
-      { label: "Dice Recognition Logs", href: "/game/dice-recognition-logs", icon: <ScanEye className="h-4 w-4" /> },
+      { label: 'Tables', href: '/game/tables', icon: <Table2 className="h-4 w-4" />, permission: 'game.tables' },
+      { label: 'Rounds', href: '/game/rounds', icon: <Dice5 className="h-4 w-4" />, permission: 'game.rounds' },
+      { label: 'Board', href: '/game/board', icon: <Monitor className="h-4 w-4" />, permission: 'game.board' },
+      { label: 'Control Room', href: '/game/control-room', icon: <SlidersHorizontal className="h-4 w-4" />, permission: 'game.control_room' },
+      { label: 'Result Adjustment', href: '/game/result-adjustment', icon: <Target className="h-4 w-4" />, permission: 'game.result_adjustment' },
+      { label: 'Bet Options', href: '/game/bet-options', icon: <ListChecks className="h-4 w-4" />, permission: 'game.bet_options' },
+      { label: 'User Bets', href: '/game/user-bets', icon: <DollarSign className="h-4 w-4" />, permission: 'game.user_bets' },
+      { label: 'Dice Recognition', href: '/game/dice-recognition-logs', icon: <ScanEye className="h-4 w-4" />, permission: 'game.dice_recognition' },
     ],
   },
   {
-    label: "Operations",
+    label: 'Operations',
     icon: <Megaphone className="h-4 w-4" />,
     items: [
-      { label: "Announcements", href: "/operation/announcements", icon: <Bell className="h-4 w-4" /> },
-      { label: "Terms", href: "/operation/terms", icon: <FileText className="h-4 w-4" /> },
-      { label: "Banners", href: "/operation/banners", icon: <Image className="h-4 w-4" /> },
-      { label: "Customer Service", href: "/operation/customer-service", icon: <Headphones className="h-4 w-4" /> },
+      { label: 'Announcements', href: '/operation/announcements', icon: <Bell className="h-4 w-4" />, permission: 'operation.announcements' },
+      { label: 'Terms', href: '/operation/terms', icon: <FileText className="h-4 w-4" />, permission: 'operation.terms' },
+      { label: 'Banners', href: '/operation/banners', icon: <Image className="h-4 w-4" />, permission: 'operation.banners' },
+      { label: 'Customer Service', href: '/operation/customer-service', icon: <Headphones className="h-4 w-4" />, permission: 'operation.customer_service' },
     ],
   },
   {
-    label: "Finance",
+    label: 'Finance',
     icon: <Wallet className="h-4 w-4" />,
     items: [
-      { label: "Deposits", href: "/finance/deposit", icon: <ArrowDownToLine className="h-4 w-4" /> },
-      { label: "Withdrawals", href: "/finance/withdraw", icon: <ArrowUpFromLine className="h-4 w-4" /> },
-      { label: "Wallet Adjustments", href: "/finance/wallet-adjustments", icon: <WalletCards className="h-4 w-4" /> },
-      { label: "Payment Gateways", href: "/finance/payment-gateways", icon: <Landmark className="h-4 w-4" /> },
+      { label: 'Deposits', href: '/finance/deposit', icon: <ArrowDownToLine className="h-4 w-4" />, permission: 'finance.deposit' },
+      { label: 'Withdrawals', href: '/finance/withdraw', icon: <ArrowUpFromLine className="h-4 w-4" />, permission: 'finance.withdraw' },
+      { label: 'Wallet Adjustments', href: '/finance/wallet-adjustments', icon: <WalletCards className="h-4 w-4" />, permission: 'finance.wallet_adjustments' },
+      { label: 'Payment Gateways', href: '/finance/payment-gateways', icon: <Landmark className="h-4 w-4" />, permission: 'finance.payment_gateways' },
     ],
   },
   {
-    label: "Reports",
+    label: 'Reports',
     icon: <BarChart3 className="h-4 w-4" />,
     items: [
-      { label: "New Users", href: "/report/new-users", icon: <UserPlus className="h-4 w-4" /> },
-      { label: "Deposits", href: "/report/deposits", icon: <ArrowDownToLine className="h-4 w-4" /> },
-      { label: "Withdrawals", href: "/report/withdrawals", icon: <ArrowUpFromLine className="h-4 w-4" /> },
-      { label: "Bets", href: "/report/bets", icon: <TrendingUp className="h-4 w-4" /> },
-      { label: "Platform P&L", href: "/report/platform-pnl", icon: <DollarSign className="h-4 w-4" /> },
+      { label: 'New Users', href: '/report/new-users', icon: <UserPlus className="h-4 w-4" />, permission: 'report.new_users' },
+      { label: 'Deposits', href: '/report/deposits', icon: <ArrowDownToLine className="h-4 w-4" />, permission: 'report.deposits' },
+      { label: 'Withdrawals', href: '/report/withdrawals', icon: <ArrowUpFromLine className="h-4 w-4" />, permission: 'report.withdrawals' },
+      { label: 'Bets', href: '/report/bets', icon: <TrendingUp className="h-4 w-4" />, permission: 'report.bets' },
+      { label: 'Platform P&L', href: '/report/platform-pnl', icon: <DollarSign className="h-4 w-4" />, permission: 'report.platform_pnl' },
     ],
   },
   {
-    label: "System",
+    label: 'System',
     icon: <Settings className="h-4 w-4" />,
     items: [
-      { label: "Roles", href: "/system/roles", icon: <ShieldCheck className="h-4 w-4" /> },
-      { label: "Admins", href: "/system/admins", icon: <UserCog className="h-4 w-4" /> },
-      { label: "Admin Log", href: "/system/admin-log", icon: <ClipboardList className="h-4 w-4" /> },
-      { label: "Config", href: "/system/config", icon: <Wrench className="h-4 w-4" /> },
+      { label: 'Roles', href: '/system/roles', icon: <ShieldCheck className="h-4 w-4" />, permission: 'system.roles' },
+      { label: 'Admins', href: '/system/admins', icon: <UserCog className="h-4 w-4" />, permission: 'system.admins' },
+      { label: 'Admin Log', href: '/system/admin-log', icon: <ClipboardList className="h-4 w-4" />, permission: 'system.admin_log' },
+      { label: 'Config', href: '/system/config', icon: <Wrench className="h-4 w-4" />, permission: 'system.config' },
     ],
   },
 ];
 
 export function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
   const pathname = usePathname();
+  const permissions = useAdminStore((s) => s.permissions);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {};
     menuGroups.forEach((g) => {
@@ -136,37 +140,42 @@ export function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle:
     setOpenGroups((prev) => ({ ...prev, [label]: !prev[label] }));
   };
 
+  const filteredGroups = menuGroups
+    .map((group) => {
+      const visibleItems = group.items.filter(
+        (item) => !item.permission || hasPermission(permissions, item.permission)
+      );
+      return { ...group, items: visibleItems };
+    })
+    .filter((group) => group.items.length > 0);
+
   return (
     <aside
       className={cn(
-        "h-screen border-r border-border bg-sidebar flex flex-col transition-all duration-200",
-        collapsed ? "w-16" : "w-64"
+        'h-screen border-r border-border bg-sidebar flex flex-col transition-all duration-200 shrink-0',
+        collapsed ? 'w-16' : 'w-64'
       )}
     >
-      {/* Header */}
       <div className="flex items-center justify-between h-14 px-4 border-b border-border">
         {!collapsed && <span className="font-semibold text-lg text-primary">LK68 Admin</span>}
         <button onClick={onToggle} className="p-1 rounded hover:bg-accent">
-          <ChevronLeft className={cn("h-4 w-4 transition-transform", collapsed && "rotate-180")} />
+          <ChevronLeft className={cn('h-4 w-4 transition-transform', collapsed && 'rotate-180')} />
         </button>
       </div>
 
-      {/* Navigation */}
       <nav className="flex-1 overflow-y-auto py-2">
-        {/* Dashboard link */}
         <Link
           href="/"
           className={cn(
-            "flex items-center gap-3 px-4 py-2 text-sm hover:bg-accent rounded-md mx-2",
-            pathname === "/" && "bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+            'flex items-center gap-3 px-4 py-2 text-sm hover:bg-accent rounded-md mx-2',
+            pathname === '/' && 'bg-sidebar-accent text-sidebar-accent-foreground font-medium'
           )}
         >
           <LayoutDashboard className="h-4 w-4 shrink-0" />
           {!collapsed && <span>Dashboard</span>}
         </Link>
 
-        {/* Menu groups */}
-        {menuGroups.map((group) => (
+        {filteredGroups.map((group) => (
           <div key={group.label} className="mt-1">
             <button
               onClick={() => toggleGroup(group.label)}
@@ -178,7 +187,7 @@ export function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle:
               </span>
               {!collapsed && (
                 <ChevronDown
-                  className={cn("h-3 w-3 transition-transform", openGroups[group.label] && "rotate-180")}
+                  className={cn('h-3 w-3 transition-transform', openGroups[group.label] && 'rotate-180')}
                 />
               )}
             </button>
@@ -190,8 +199,8 @@ export function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle:
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "flex items-center gap-3 px-4 py-1.5 text-sm rounded-md mx-2 hover:bg-accent",
-                      pathname === item.href && "bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+                      'flex items-center gap-3 px-4 py-1.5 text-sm rounded-md mx-2 hover:bg-accent',
+                      pathname === item.href && 'bg-sidebar-accent text-sidebar-accent-foreground font-medium'
                     )}
                   >
                     {item.icon}

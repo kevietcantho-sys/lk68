@@ -269,29 +269,29 @@ Route metadata includes `permissions` array (e.g. `["user.user_list"]`). Sidebar
 
 ## Implementation Phases
 
-### Phase 0: Monorepo Scaffold (Foundation)
-- [ ] Init Turborepo + pnpm workspace
-- [ ] Move `lucky-backend/` → `apps/api-rest/` and add to workspace
-- [ ] Create `@lk68/types` with all entity + DTO types
-- [ ] Create `@lk68/config` (tailwind, eslint, tsconfig bases)
-- [ ] Create `@lk68/api-client` — HTTP client + all API modules + WebSocket service
-- [ ] Create `@lk68/ui` — shared hooks + providers + base components
-- [ ] Scaffold `apps/web-user` + `apps/web-admin` Next.js apps with routing structure
-- [ ] Add `apps/api-rest` to Turborepo (dev/build/start scripts)
-- [ ] Setup runtime `config.js` pattern in both apps
-- [ ] Verify both apps build + dev server runs
+### Phase 0: Monorepo Scaffold (Foundation) ✅
+- [x] Init Turborepo + pnpm workspace
+- [x] Move `lucky-backend/` → `apps/api-rest/` and add to workspace
+- [x] Create `@lk68/types` with all entity + DTO types
+- [x] Create `@lk68/config` (tailwind, eslint, tsconfig bases)
+- [x] Create `@lk68/api-client` — HTTP client + all API modules + WebSocket service
+- [x] Create `@lk68/ui` — shared hooks + providers + base components
+- [x] Scaffold `apps/web-user` + `apps/web-admin` Next.js apps with routing structure
+- [x] Add `apps/api-rest` to Turborepo (dev/build/start scripts)
+- [x] Setup runtime `config.js` pattern in both apps
+- [x] Verify both apps build + dev server runs
 
-### Phase 1: Auth + Layout (Both Apps)
-- [ ] `apps/web-user`: Root layout (fonts, dark theme, providers)
-- [ ] `apps/web-user`: Auth provider + token storage (localStorage/sessionStorage)
-- [ ] `apps/web-user`: (auth) layout — header, bottom nav, auth guard redirect
-- [ ] `apps/web-user`: (unauth) layout — minimal
-- [ ] `apps/web-user`: signin, signup, reset-password pages
-- [ ] `apps/web-admin`: Login page
-- [ ] `apps/web-admin`: Dashboard layout (sidebar, topbar, tags-view, breadcrumb)
-- [ ] `apps/web-admin`: Permission-based sidebar rendering
-- [ ] `apps/web-admin`: Auth guard + token management
-- [ ] i18n setup (next-intl) for both apps — en-US, vi-VN, zh-TW
+### Phase 1: Auth + Layout (Both Apps) ✅
+- [x] `apps/web-user`: Root layout (fonts, dark theme, providers)
+- [x] `apps/web-user`: Auth provider + token storage (localStorage/sessionStorage)
+- [x] `apps/web-user`: (auth) layout — header, bottom nav, auth guard redirect
+- [x] `apps/web-user`: (unauth) layout — minimal + redirect if authenticated
+- [x] `apps/web-user`: signin, signup, reset-password pages (react-hook-form + zod + NextUI)
+- [x] `apps/web-admin`: Login page (react-hook-form + zod)
+- [x] `apps/web-admin`: Dashboard layout (sidebar, topbar, tags-view, breadcrumb)
+- [x] `apps/web-admin`: Permission-based sidebar rendering
+- [x] `apps/web-admin`: Auth guard + token management + admin info store
+- [x] i18n setup (next-intl) for both apps — en-US, vi-VN, zh-TW
 
 ### Phase 2: Core User-Facing Pages (`apps/web-user`)
 - [ ] Home page (banners carousel, game lobby, announcements)

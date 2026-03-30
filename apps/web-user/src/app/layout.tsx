@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Exo, Montserrat, Nunito_Sans } from "next/font/google";
 import Script from "next/script";
+import { I18nProvider } from "@/i18n";
+import { AppProviders } from "./providers";
 import "./globals.css";
 
 const exo = Exo({
@@ -43,7 +45,9 @@ export default function RootLayout({
         className="min-h-screen bg-background font-sans text-white antialiased"
         style={{ backgroundColor: "#15161B" }}
       >
-        {children}
+        <I18nProvider>
+          <AppProviders>{children}</AppProviders>
+        </I18nProvider>
       </body>
     </html>
   );

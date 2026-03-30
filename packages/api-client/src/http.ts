@@ -19,16 +19,12 @@ export function setOnUnauthorized(fn: () => void) {
 // Axios factory
 // ---------------------------------------------------------------------------
 
-declare global {
-  interface Window {
-    __APP_CONFIG__?: { API_URL?: string };
-  }
-}
-
 export function createHttpClient(baseURL?: string): AxiosInstance {
   const resolvedBaseURL =
     baseURL ??
-    (typeof window !== 'undefined' ? window.__APP_CONFIG__?.API_URL : undefined) ??
+    (typeof window !== 'undefined'
+      ? (window as unknown as Record<string, Record<string, string> | undefined>).__APP_CONFIG__?.API_URL
+      : undefined) ??
     '';
 
   const http = axios.create({ baseURL: resolvedBaseURL });

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Toaster } from "react-hot-toast";
+import { AppProviders } from "@/components/providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,8 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script src="/config.js" strategy="beforeInteractive" />
       </head>
       <body className="min-h-screen bg-white antialiased">
-        {children}
-        <Toaster position="top-right" />
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );
