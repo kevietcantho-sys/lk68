@@ -293,17 +293,17 @@ Route metadata includes `permissions` array (e.g. `["user.user_list"]`). Sidebar
 - [x] `apps/web-admin`: Auth guard + token management + admin info store
 - [x] i18n setup (next-intl) for both apps — en-US, vi-VN, zh-TW
 
-### Phase 2: Core User-Facing Pages (`apps/web-user`)
-- [ ] Home page (banners carousel, game lobby, announcements)
-- [ ] Game page (table select, live stream TCPlayer, betting interface, WebSocket)
-- [ ] Wallet page (balance, transaction logs)
-- [ ] Deposit page (payment gateway selection, order creation)
-- [ ] Withdraw page (bank account select/add, OTP verification)
-- [ ] Deposit success page
-- [ ] Bet history page (filtered list with status)
-- [ ] Profile page (avatar, nickname)
-- [ ] Change login password / change transaction password
-- [ ] Policy pages (terms, privacy, cookie — static content from API)
+### Phase 2: Core User-Facing Pages (`apps/web-user`) ✅
+- [x] Home page (banners carousel, game lobby, announcements marquee)
+- [x] Game page (table select, live stream TCPlayer, betting panel, WebSocket, past results)
+- [x] Wallet page (balance, transaction logs with filter tabs, pagination)
+- [x] Deposit page (payment gateway selection, bank code, amount, order creation)
+- [x] Withdraw page (bank account select/add, OTP verification, amount)
+- [x] Deposit success page (green checkmark, order info, back button)
+- [x] Bet history page (filtered list with status tabs, color-coded badges)
+- [x] Profile page (avatar, nickname, masked phone, invitation code copy, language selector)
+- [x] Change login password / change transaction password (with first-time detection)
+- [x] Policy pages (terms from API with translation, privacy/cookie static content)
 
 ### Phase 3: Admin Dashboard Pages (`apps/web-admin`)
 - [ ] Dashboard home (overview stats, P&L trend chart, online users trend)
