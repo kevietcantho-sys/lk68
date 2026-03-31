@@ -21,11 +21,7 @@ export function setOnUnauthorized(fn: () => void) {
 
 export function createHttpClient(baseURL?: string): AxiosInstance {
   const resolvedBaseURL =
-    baseURL ??
-    (typeof window !== 'undefined'
-      ? (window as unknown as Record<string, Record<string, string> | undefined>).__APP_CONFIG__?.API_URL
-      : undefined) ??
-    '';
+    baseURL ?? process.env.NEXT_PUBLIC_API_URL ?? '';
 
   const http = axios.create({ baseURL: resolvedBaseURL });
 

@@ -19,8 +19,7 @@ interface TableItem {
 
 export default function GameControlRoomPage() {
   const { token } = useAuthContext();
-  const wsUrl =
-    typeof window !== 'undefined' ? window.__APP_CONFIG__?.WS_URL : undefined;
+  const wsUrl = process.env.NEXT_PUBLIC_WS_URL;
   const ws = useWebSocket(wsUrl);
 
   const {

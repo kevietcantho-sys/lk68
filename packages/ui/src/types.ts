@@ -2,13 +2,5 @@
 // UI-specific types
 // ---------------------------------------------------------------------------
 
-export interface AppConfig {
-  API_URL: string;
-  WS_URL: string;
-}
-
-declare global {
-  interface Window {
-    __APP_CONFIG__?: AppConfig;
-  }
-}
+// Environment variables (NEXT_PUBLIC_*) are used instead of window.__APP_CONFIG__
+// API_URL and WS_URL are configured via .env.local in each app

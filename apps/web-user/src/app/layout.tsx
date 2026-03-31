@@ -5,6 +5,7 @@ import { I18nProvider } from "@/i18n";
 import { AppProviders } from "./providers";
 import "./globals.css";
 
+
 const exo = Exo({
   subsets: ["latin", "vietnamese"],
   variable: "--font-exo",
@@ -39,7 +40,6 @@ export default function RootLayout({
       className={`dark ${exo.variable} ${montserrat.variable} ${nunitoSans.variable}`}
     >
       <head>
-        <Script src="/config.js" strategy="beforeInteractive" />
         <link rel="stylesheet" href="/tcplayer/tcplayer.min.css" />
         <Script
           src="/tcplayer/tcplayer.v5.3.3.min.js"

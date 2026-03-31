@@ -9,7 +9,6 @@ import {
 } from 'react';
 import { getWebSocketService } from '../hooks/useWebSocket';
 import { getAuthStore } from '../hooks/useAuth';
-import type { AppConfig } from '../types';
 
 // ---------------------------------------------------------------------------
 // WebSocket context
@@ -21,7 +20,7 @@ const WebSocketContext = createContext<WebSocketServiceType | null>(null);
 
 export interface WebSocketProviderProps {
   children: ReactNode;
-  /** Override WS URL (defaults to window.__APP_CONFIG__.WS_URL) */
+  /** Override WS URL (defaults to NEXT_PUBLIC_WS_URL env var) */
   url?: string;
   /** Whether this is an admin connection (uses admin_login) */
   isAdmin?: boolean;
@@ -37,8 +36,7 @@ export function WebSocketProvider({
   // Connect on mount
   useEffect(() => {
     const wsUrl =
-      url ??
-      (window as Window & { __APP_CONFIG__?: AppConfig }).__APP_CONFIG__?.WS_URL;
+      url ?? process.env.NEXT_PUBLIC_WS_URL;
 
     if (!wsUrl) return;
 

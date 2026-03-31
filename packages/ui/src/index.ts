@@ -2,9 +2,6 @@
 // @lk68/ui — barrel export
 // ---------------------------------------------------------------------------
 
-// Types
-export type { AppConfig } from './types';
-
 // Stores
 export { createAuthStore, TOKEN_KEY } from './stores/auth';
 export type { AuthState, AuthActions, AuthStore } from './stores/auth';

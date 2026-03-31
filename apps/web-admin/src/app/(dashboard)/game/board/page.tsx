@@ -31,8 +31,7 @@ interface BetOption {
 
 export default function GameBoardPage() {
   const { token } = useAuthContext();
-  const wsUrl =
-    typeof window !== 'undefined' ? window.__APP_CONFIG__?.WS_URL : undefined;
+  const wsUrl = process.env.NEXT_PUBLIC_WS_URL;
   const ws = useWebSocket(wsUrl);
 
   const [tableId, setTableId] = useState<number | null>(null);
