@@ -305,20 +305,20 @@ Route metadata includes `permissions` array (e.g. `["user.user_list"]`). Sidebar
 - [x] Change login password / change transaction password (with first-time detection)
 - [x] Policy pages (terms from API with translation, privacy/cookie static content)
 
-### Phase 3: Admin Dashboard Pages (`apps/web-admin`)
-- [ ] Dashboard home (overview stats, P&L trend chart, online users trend)
-- [ ] User management (list, detail drawer, edit, status toggle, wallet logs, bet history)
-- [ ] User insights + user wallets + login logs
-- [ ] Game tables (CRUD, status toggle, bet options, API key management)
-- [ ] Game rounds (list, detail, video URL)
-- [ ] Game control room (fullscreen, WebSocket admin controls, live stream)
-- [ ] Game board (public display, WebSocket)
-- [ ] Result adjustment page
-- [ ] Bet options + user bets + dice recognition logs
-- [ ] Finance: deposit orders, withdraw orders (review/approve), wallet adjustments, payment gateways
-- [ ] Reports: new users, deposits, withdrawals, bets, platform P&L (date range + charts)
-- [ ] Operations: announcements CRUD (TinyMCE), terms CRUD, banners CRUD, customer service CRUD
-- [ ] System: roles (CRUD + menu assignment), admins (CRUD + role assignment), admin log, config key-value
+### Phase 3: Admin Dashboard Pages (`apps/web-admin`) ✅
+- [x] Dashboard home (overview stats, P&L trend chart, online users trend)
+- [x] User management (list, detail drawer, edit, status toggle, wallet logs, bet history)
+- [x] User insights + user wallets + login logs
+- [x] Game tables (CRUD, status toggle, bet options, API key management)
+- [x] Game rounds (list, detail, video URL)
+- [x] Game control room (fullscreen, WebSocket admin controls, live stream)
+- [x] Game board (public display, WebSocket)
+- [x] Result adjustment page
+- [x] Bet options + user bets + dice recognition logs
+- [x] Finance: deposit orders, withdraw orders (review/approve), wallet adjustments, payment gateways
+- [x] Reports: new users, deposits, withdrawals, bets, platform P&L (date range + charts)
+- [x] Operations: announcements CRUD, terms CRUD, banners CRUD, customer service CRUD
+- [x] System: roles (CRUD + menu assignment), admins (CRUD + role assignment), admin log, config key-value
 
 ### Phase 4: Polish + Deploy
 - [ ] Static export config (`output: 'export'`) for both apps
