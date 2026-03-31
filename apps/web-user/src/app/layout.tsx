@@ -40,6 +40,11 @@ export default function RootLayout({
     >
       <head>
         <Script src="/config.js" strategy="beforeInteractive" />
+        <link rel="stylesheet" href="/tcplayer/tcplayer.min.css" />
+        <Script
+          src="/tcplayer/tcplayer.v5.3.3.min.js"
+          strategy="beforeInteractive"
+        />
       </head>
       <body
         className="min-h-screen bg-background font-sans text-white antialiased"

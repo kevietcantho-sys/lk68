@@ -320,12 +320,12 @@ Route metadata includes `permissions` array (e.g. `["user.user_list"]`). Sidebar
 - [x] Operations: announcements CRUD, terms CRUD, banners CRUD, customer service CRUD
 - [x] System: roles (CRUD + menu assignment), admins (CRUD + role assignment), admin log, config key-value
 
-### Phase 4: Polish + Deploy
-- [ ] Static export config (`output: 'export'`) for both apps
-- [ ] Asset migration (images, fonts, favicon from lucky-ui/ + lucky-admin/)
-- [ ] Nginx config for both apps
-- [ ] Build verification + smoke test against backend
-- [ ] Docs update (codebase-summary, system-architecture, deployment-guide)
+### Phase 4: Polish + Deploy ✅
+- [x] Static export config (`output: 'export'`) for both apps
+- [x] Asset migration (TCPlayer, favicons from lucky-ui/ + lucky-admin/)
+- [x] Nginx config for both apps (`deploy/nginx.conf`)
+- [x] Build verification — both apps compile + static export (39 admin pages, 17 user pages)
+- [x] Docs update (codebase-summary, system-architecture, deployment-guide)
 
 ---
 

@@ -92,41 +92,46 @@ Features: Admin authentication, user management, game management, financial repo
 ### Prerequisites
 
 - Node.js 18+
-- Yarn or npm
+- pnpm 10+
 - MySQL 8.0+
 - Redis 6+
+
+### Monorepo Setup
+
+```bash
+# Install all dependencies
+pnpm install
+
+# Development (all apps)
+pnpm run dev
+
+# Development (individual apps)
+pnpm run dev:web      # web-user on :3001
+pnpm run dev:admin    # web-admin on :3002
+pnpm run dev:api      # api-rest on :3030
+
+# Build frontend apps
+pnpm run build --filter=@lk68/web-user --filter=@lk68/web-admin
+
+# Build outputs to apps/web-user/out/ and apps/web-admin/out/
+```
 
 ### Backend Setup
 
 ```bash
-cd lucky-backend
-
-# Install dependencies
-yarn install
+cd apps/api-rest
 
 # Configure environment
 cp .env.example .env   # Edit with your DB/Redis/AWS credentials
 
-# Development
-yarn start:dev
-
 # Production build & deploy
-yarn build
+pnpm run build
 pm2 start ecosystem.config.js
-# Or use the deploy script:
-bash deploy.sh
 ```
 
-### Frontend Configuration
+### Runtime Configuration
 
-Both `lucky-ui/` and `lucky-admin/` are pre-built static exports. Runtime constants (API URL, WebSocket URL) are defined in a `config.js` file at the root of each frontend directory, loaded before the app bundles.
-
-| File | Constants |
-|------|-----------|
-| `lucky-ui/config.js` | `API_URL` (backend API), `WS_URL` (WebSocket) |
-| `lucky-admin/config.js` | `API_URL` (admin API), `WS_URL` (WebSocket) |
-
-To point a frontend at a different backend, edit its `config.js`:
+Both frontend apps load a `config.js` file at runtime (before app bundles) to configure API endpoints. Edit `apps/web-user/public/config.js` or `apps/web-admin/public/config.js`:
 
 ```js
 window.__APP_CONFIG__ = {
@@ -135,38 +140,14 @@ window.__APP_CONFIG__ = {
 };
 ```
 
-### Frontend Serving
+### Nginx Deployment
 
-Serve with any static file server or Nginx:
+Production Nginx config is at `deploy/nginx.conf`. Copy and adjust paths:
 
-```nginx
-# Example Nginx config
-server {
-    listen 80;
-    server_name lk68vip.com;
-    root /path/to/lucky-ui;
-    try_files $uri $uri/ /index.html;
-}
-
-server {
-    listen 80;
-    server_name admin.lk68vip.com;
-    root /path/to/lucky-admin;
-    try_files $uri $uri/ /index.html;
-}
-
-server {
-    listen 80;
-    server_name api.lk68vip.com;
-    location / {
-        proxy_pass http://127.0.0.1:3030;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
-    }
-}
+```bash
+sudo cp deploy/nginx.conf /etc/nginx/sites-available/lk68
+sudo ln -s /etc/nginx/sites-available/lk68 /etc/nginx/sites-enabled/
+sudo nginx -t && sudo systemctl reload nginx
 ```
 
 ## Environment Variables
@@ -201,10 +182,20 @@ The backend uses PM2 in cluster mode (`instances: 'max'`) with 4GB memory limit 
 
 ```bash
 yarn start:dev     # Watch mode
-yarn build         # Production build
-yarn test          # Unit tests
-yarn test:e2e      # E2E tests
-yarn test:cov      # Coverage report
-yarn lint          # ESLint
-yarn format        # Prettier
+## Monorepo Commands
+pnpm run dev           # All apps in parallel
+pnpm run dev:web       # User frontend (:3001)
+pnpm run dev:admin     # Admin dashboard (:3002)
+pnpm run dev:api       # Backend API (:3030)
+pnpm run build         # Build all packages + apps
+pnpm run lint          # Lint all packages
+pnpm run type-check    # TypeScript check all packages
+pnpm run clean         # Clean all build artifacts
+
+## Backend Commands (from apps/api-rest/)
+pnpm run start:dev     # Watch mode
+pnpm run build         # Production build
+pnpm run test          # Unit tests
+pnpm run test:e2e      # E2E tests
+pnpm run lint          # ESLint
 ```

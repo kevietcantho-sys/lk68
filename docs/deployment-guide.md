@@ -1,13 +1,9 @@
-21# Deployment Guide
-
-
-
-{lo
+# Deployment Guide
 
 ## Prerequisites
 
 - Node.js 18+
-- npm or Yarn
+- pnpm 10+
 - MySQL 8.0+
 - Redis 6+
 - PM2 (production)
@@ -17,52 +13,102 @@
 
 ```
 lk68/
-├── lucky-backend/    # NestJS API (source code)
-├── lucky-ui/         # Next.js user frontend (pre-built static)
-├── lucky-admin/      # Vue.js admin dashboard (pre-built static)
+├── apps/
+│   ├── api-rest/       # NestJS API server
+│   ├── web-user/       # Next.js 15 user frontend (port 3001 dev, out/ for prod)
+│   └── web-admin/      # Next.js 15 admin dashboard (port 3002 dev, out/ for prod)
+├── packages/           # Shared packages (@lk68/types, @lk68/api-client, @lk68/ui, @lk68/config)
+├── deploy/
+│   └── nginx.conf      # Production Nginx config
+└── docs/
 ```
 
 ## Option 1: Quick Local Dev
 
-### Backend
+### Install dependencies (root — installs all workspaces)
 
 ```bash
-cd lucky-backend
-npm install
-cp .env.example .env   # configure DB/Redis credentials
-npm run start:dev       # http://localhost:3030
+pnpm install
 ```
 
-### Frontends (static serving)
+### Start services
 
 ```bash
-# Terminal 2 - User UI
-npx serve lucky-ui -p 3000
-# http://localhost:3000
+# User frontend — http://localhost:3001
+pnpm run dev:web
 
-# Terminal 3 - Admin Dashboard
-npx serve lucky-admin -p 3001
-# http://localhost:3001
+# Admin dashboard — http://localhost:3002
+pnpm run dev:admin
+
+# Backend API — http://localhost:3030
+pnpm run dev:api
+```
+
+Or run all at once:
+
+```bash
+pnpm run dev
+```
+
+### Backend environment
+
+```bash
+cp apps/api-rest/.env.example apps/api-rest/.env   # configure DB/Redis credentials
 ```
 
 ### API Domain Mapping
 
-Frontends are pre-built pointing to `api-staging.lk68vip.com`. For local dev, add to `/etc/hosts`:
+For local dev pointed at staging API, add to `/etc/hosts`:
 
 ```
 127.0.0.1 api-staging.lk68vip.com
 ```
 
-Or set up a local reverse proxy mapping that domain to `localhost:3030`.
-
 ## Option 2: Production with Nginx + PM2
+
+### Build frontends
+
+```bash
+pnpm run build --filter=@lk68/web-user --filter=@lk68/web-admin
+```
+
+Static output lands in:
+- `apps/web-user/out/`
+- `apps/web-admin/out/`
+
+Copy to web root:
+
+```bash
+cp -r apps/web-user/out /var/www/lk68/web-user
+cp -r apps/web-admin/out /var/www/lk68/web-admin
+```
+
+### Runtime config (`window.__APP_CONFIG__`)
+
+Both apps read runtime config from a `config.js` file placed at the root of their web directory, loaded before the app bundle. Create or update after each deploy:
+
+```js
+// /var/www/lk68/web-user/config.js
+window.__APP_CONFIG__ = {
+  API_URL: "https://api.lk68vip.com",
+  WS_URL: "wss://api.lk68vip.com",
+};
+```
+
+```js
+// /var/www/lk68/web-admin/config.js
+window.__APP_CONFIG__ = {
+  API_URL: "https://api.lk68vip.com",
+  WS_URL: "wss://api.lk68vip.com",
+};
+```
 
 ### Backend Setup
 
 ```bash
-cd lucky-backend
-npm install
-npm run build
+cd apps/api-rest
+pnpm install
+pnpm run build
 
 # Start with PM2 (cluster mode)
 pm2 start ecosystem.config.js
@@ -81,13 +127,28 @@ The deploy script handles:
 
 ### Nginx Configuration
 
+The full production config is at `deploy/nginx.conf`. Deploy it:
+
+```bash
+sudo cp deploy/nginx.conf /etc/nginx/sites-available/lk68
+sudo ln -s /etc/nginx/sites-available/lk68 /etc/nginx/sites-enabled/lk68
+sudo nginx -t && sudo nginx -s reload
+```
+
+Key server blocks (abbreviated):
+
 ```nginx
 # User frontend
 server {
     listen 80;
-    server_name lk68vip.com;
-    root /path/to/lucky-ui;
+    server_name lk68vip.com www.lk68vip.com;
+    root /var/www/lk68/web-user;
     index index.html;
+
+    location /_next/static/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
 
     location / {
         try_files $uri $uri.html $uri/ /index.html;
@@ -98,11 +159,16 @@ server {
 server {
     listen 80;
     server_name admin.lk68vip.com;
-    root /path/to/lucky-admin;
+    root /var/www/lk68/web-admin;
     index index.html;
 
+    location /_next/static/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
     location / {
-        try_files $uri $uri/ /index.html;
+        try_files $uri $uri.html $uri/ /index.html;
     }
 }
 
@@ -110,6 +176,7 @@ server {
 server {
     listen 80;
     server_name api.lk68vip.com;
+    client_max_body_size 50M;
 
     location / {
         proxy_pass http://127.0.0.1:3030;
@@ -119,6 +186,7 @@ server {
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
+        proxy_read_timeout 86400s;
     }
 }
 ```
@@ -126,10 +194,7 @@ server {
 ### SSL (recommended)
 
 ```bash
-# Install certbot
 sudo apt install certbot python3-certbot-nginx
-
-# Generate certificates
 sudo certbot --nginx -d lk68vip.com -d admin.lk68vip.com -d api.lk68vip.com
 ```
 
@@ -140,10 +205,10 @@ sudo certbot --nginx -d lk68vip.com -d admin.lk68vip.com -d api.lk68vip.com
 version: '3.8'
 services:
   api:
-    build: ./lucky-backend
+    build: ./apps/api-rest
     ports:
       - "3030:3030"
-    env_file: ./lucky-backend/.env
+    env_file: ./apps/api-rest/.env
     depends_on:
       - mysql
       - redis
@@ -154,7 +219,7 @@ services:
     ports:
       - "3000:80"
     volumes:
-      - ./lucky-ui:/usr/share/nginx/html:ro
+      - ./apps/web-user/out:/usr/share/nginx/html:ro
     restart: unless-stopped
 
   admin:
@@ -162,7 +227,7 @@ services:
     ports:
       - "3001:80"
     volumes:
-      - ./lucky-admin:/usr/share/nginx/html:ro
+      - ./apps/web-admin/out:/usr/share/nginx/html:ro
     restart: unless-stopped
 
   mysql:
@@ -189,6 +254,9 @@ volumes:
 ```
 
 ```bash
+# Build frontends first
+pnpm run build --filter=@lk68/web-user --filter=@lk68/web-admin
+
 docker-compose up -d
 ```
 
@@ -230,7 +298,7 @@ docker-compose up -d
 
 ## PM2 Configuration
 
-From `ecosystem.config.js`:
+From `apps/api-rest/ecosystem.config.js`:
 
 ```javascript
 {
@@ -249,24 +317,39 @@ From `ecosystem.config.js`:
 
 ## Development Scripts
 
+### Root (Turborepo)
+
 ```bash
-npm run start:dev      # Watch mode
-npm run build          # Production build
-npm run start:prod     # Run built app
-npm run test           # Unit tests
-npm run test:e2e       # E2E tests
-npm run test:cov       # Coverage report
-npm run lint           # ESLint fix
-npm run format         # Prettier format
+pnpm run dev            # All apps in parallel
+pnpm run dev:web        # web-user only (port 3001)
+pnpm run dev:admin      # web-admin only (port 3002)
+pnpm run dev:api        # api-rest only (port 3030)
+pnpm run build          # Build all apps
+pnpm run lint           # Lint all
+pnpm run type-check     # Type-check all
+```
+
+### Backend (apps/api-rest)
+
+```bash
+pnpm run start:dev      # Watch mode
+pnpm run build          # Production build
+pnpm run start:prod     # Run built app
+pnpm run test           # Unit tests
+pnpm run test:e2e       # E2E tests
+pnpm run test:cov       # Coverage report
+pnpm run lint           # ESLint fix
+pnpm run format         # Prettier format
 ```
 
 ## Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
-| Frontend shows blank page | Check browser console for API 404s; verify API domain mapping |
+| Frontend shows blank page | Check browser console for API 404s; verify `window.__APP_CONFIG__` in `config.js` |
 | WebSocket fails | Ensure Nginx has `Upgrade` and `Connection` headers set |
-| DB connection refused | Verify `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD` in `.env` |
+| DB connection refused | Verify `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD` in `apps/api-rest/.env` |
 | Redis connection error | Check `REDIS_URL` format; for local Redis use `redis://localhost:6379` |
-| PM2 not starting | Run `npm run build` first; check `dist/main.js` exists |
+| PM2 not starting | Run `pnpm run build` in `apps/api-rest` first; check `dist/main.js` exists |
 | Live stream not playing | Verify `TC_LIVE_*` env vars; check TCPlayer license validity |
+| pnpm workspace not resolving | Run `pnpm install` from repo root, not inside individual apps |
