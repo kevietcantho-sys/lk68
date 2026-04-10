@@ -88,12 +88,20 @@ export class RubikpayService {
     const iv = createHash('sha256').update(secretKey, 'utf8').digest().toString('hex').slice(0, 16);
 
     if (action === 'encrypt') {
-      const cipher = createCipheriv(encryptMethod, key, Buffer.from(iv, 'utf8'));
+      const cipher = createCipheriv(
+        encryptMethod,
+        key as unknown as Uint8Array,
+        Buffer.from(iv, 'utf8') as unknown as Uint8Array,
+      );
       let encrypted = cipher.update(data, 'utf8', 'base64');
       encrypted += cipher.final('base64');
       return encodeURIComponent(encrypted);
     } else {
-      const decipher = createDecipheriv(encryptMethod, key, Buffer.from(iv, 'utf8'));
+      const decipher = createDecipheriv(
+        encryptMethod,
+        key as unknown as Uint8Array,
+        Buffer.from(iv, 'utf8') as unknown as Uint8Array,
+      );
       const decodedData = decodeURIComponent(data);
       let decrypted = decipher.update(decodedData, 'base64', 'utf8');
       decrypted += decipher.final('utf8');
