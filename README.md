@@ -23,7 +23,7 @@ lk68/
 
 ## Architecture Overview
 
-### Backend (`lucky-backend/`)
+### Backend (`apps/api-rest/`)
 
 **Stack:** NestJS 9 + TypeORM + MySQL + Redis + WebSocket
 
@@ -73,19 +73,23 @@ lk68/
 - **Content:** Announcement, AnnouncementTranslation, Banner, Menu, CustomerService, TermsAgreement, TermsAgreementTranslation
 - **System:** KeyValue, OnlineUserStat, LiveRoom
 
-### Frontend (`lucky-ui/`)
+### User Frontend (`apps/web-user/`)
 
-**Stack:** Next.js (App Router) - Pre-built static export
+**Stack:** Next.js 15 (App Router) + React 19 + NextUI/HeroUI + Tailwind CSS
 
 Pages: Home, Sign In, Sign Up, Profile, Deposit, Withdraw, Wallet, Bet History, Game, Reset Password, Change Login/Transaction Password, Terms & Conditions, Privacy/Cookie Policy
 
-Dark-themed UI (background `#15161B`), Vietnamese language (`lang="vi"`), mobile-first responsive design.
+Dark-themed UI (background `#15161B`), Vietnamese language (`lang="vi"`), mobile-first responsive design. Built as a static export to `apps/web-user/out/`.
 
-### Admin Dashboard (`lucky-admin/`)
+> **Legacy:** `lucky-ui/` contains the original pre-built Next.js static export kept for reference during the rebuild.
 
-**Stack:** Vue.js (SPA) - Pre-built static export
+### Admin Dashboard (`apps/web-admin/`)
 
-Features: Admin authentication, user management, game management, financial reports, dashboard analytics, announcements, banners, role/permission management, customer service, content management (TinyMCE editor), video player (TCPlayer).
+**Stack:** Next.js 15 (App Router) + React 19 + shadcn/ui + Tailwind CSS
+
+Features: Admin authentication, user management, game management, financial reports, dashboard analytics, announcements, banners, role/permission management, customer service, content management, video player. Built as a static export to `apps/web-admin/out/`.
+
+> **Legacy:** `lucky-admin/` contains the original pre-built Vue.js SPA kept for reference during the rebuild.
 
 ## Quick Start
 
@@ -115,6 +119,8 @@ pnpm run build --filter=@lk68/web-user --filter=@lk68/web-admin
 
 # Build outputs to apps/web-user/out/ and apps/web-admin/out/
 ```
+
+> **Native dependencies:** pnpm 10 blocks install scripts by default. Packages that need to compile native bindings must be listed in `pnpm.onlyBuiltDependencies` in the root `package.json` — currently `bcrypt`. If you add another native dep (e.g. `sharp`, `argon2`), append it to that list and run `pnpm rebuild <pkg>` once so the binding is produced.
 
 ### Backend Setup
 
@@ -180,9 +186,9 @@ The backend uses PM2 in cluster mode (`instances: 'max'`) with 4GB memory limit 
 
 ## Development Scripts
 
+### Monorepo commands (from repo root)
+
 ```bash
-yarn start:dev     # Watch mode
-## Monorepo Commands
 pnpm run dev           # All apps in parallel
 pnpm run dev:web       # User frontend (:3001)
 pnpm run dev:admin     # Admin dashboard (:3002)
@@ -191,9 +197,12 @@ pnpm run build         # Build all packages + apps
 pnpm run lint          # Lint all packages
 pnpm run type-check    # TypeScript check all packages
 pnpm run clean         # Clean all build artifacts
+```
 
-## Backend Commands (from apps/api-rest/)
-pnpm run start:dev     # Watch mode
+### Backend commands (from `apps/api-rest/`)
+
+```bash
+pnpm run start:dev     # Watch mode (same as `pnpm run dev`)
 pnpm run build         # Production build
 pnpm run test          # Unit tests
 pnpm run test:e2e      # E2E tests
