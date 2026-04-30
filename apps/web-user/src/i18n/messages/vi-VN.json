@@ -13,7 +13,9 @@
     "search": "Tìm kiếm",
     "noData": "Không có dữ liệu",
     "success": "Thành công",
-    "copySuccess": "Đã sao chép thành công"
+    "copySuccess": "Đã sao chép thành công",
+    "playNow": "Chơi ngay",
+    "comingSoon": "Sắp ra mắt"
   },
   "auth": {
     "signin": "Đăng nhập",
@@ -36,6 +38,10 @@
     "haveAccount": "Đã có tài khoản?",
     "loginWithPhone": "Đăng nhập bằng SĐT",
     "loginWithUsername": "Đăng nhập bằng tài khoản",
+    "tabUsername": "Tên người dùng",
+    "tabPhone": "Số điện thoại",
+    "registerNow": "Đăng ký ngay",
+    "customerService": "Dịch vụ Khách hàng",
     "registerSuccess": "Đăng ký thành công",
     "usernameRequired": "Vui lòng nhập tên đăng nhập",
     "passwordRequired": "Vui lòng nhập mật khẩu",
@@ -59,7 +65,16 @@
     "hotGames": "Trò chơi hot",
     "allGames": "Tất cả trò chơi",
     "announcements": "Thông báo",
-    "noAnnouncements": "Không có thông báo"
+    "noAnnouncements": "Không có thông báo",
+    "cockfightTitle": "ĐÁ GÀ",
+    "sicboTitle": "TÀI XỈU",
+    "hotGamesTitle": "GAME HOT",
+    "sportLabel": "THỂ THAO",
+    "casinoLabel": "CASINO",
+    "sportHeadline": "Đối tác thể thao hàng đầu",
+    "sportDescription": "Cá cược mọi lúc, mọi nơi — tỷ lệ hấp dẫn và trận đấu trực tiếp.",
+    "footerCopyright": "© 2025 LK68VIP. Mọi quyền được bảo lưu.",
+    "customerServiceTitle": "Dịch vụ Khách hàng"
   },
   "game": {
     "title": "Trò chơi",
@@ -102,6 +117,8 @@
     "frozenBalance": "Số dư đóng băng",
     "transactionHistory": "Lịch sử giao dịch",
     "deposit": "Nạp tiền",
+    "depositButton": "Nạp",
+    "withdrawButton": "Rút",
     "withdraw": "Rút tiền",
     "noTransactions": "Không có giao dịch",
     "type": "Loại",
@@ -198,5 +215,21 @@
     "termsConditions": "Điều khoản & Điều kiện",
     "privacyPolicy": "Chính sách bảo mật",
     "cookiePolicy": "Chính sách Cookie"
+  },
+  "menu": {
+    "me": "Tôi",
+    "profile": "Hồ sơ",
+    "wallet": "Ví",
+    "betHistory": "Lịch sử cược",
+    "transactionHistory": "Giao dịch",
+    "changePassword": "Đổi mật khẩu",
+    "language": "Ngôn ngữ",
+    "logout": "Đăng xuất"
+  },
+  "menuDescription": {
+    "profile": "Thông tin tài khoản của bạn",
+    "wallet": "Quản lý ví của bạn",
+    "betHistory": "Xem lịch sử cược",
+    "logout": "Đăng xuất khỏi tài khoản"
   }
 }

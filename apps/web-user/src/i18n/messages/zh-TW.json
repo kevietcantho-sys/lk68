@@ -13,7 +13,9 @@
     "search": "搜尋",
     "noData": "暫無資料",
     "success": "成功",
-    "copySuccess": "已成功複製"
+    "copySuccess": "已成功複製",
+    "playNow": "立即遊戲",
+    "comingSoon": "即將推出"
   },
   "auth": {
     "signin": "登入",
@@ -36,6 +38,10 @@
     "haveAccount": "已有帳戶？",
     "loginWithPhone": "手機號碼登入",
     "loginWithUsername": "帳號密碼登入",
+    "tabUsername": "使用者名稱",
+    "tabPhone": "手機號碼",
+    "registerNow": "立即註冊",
+    "customerService": "客戶服務",
     "registerSuccess": "註冊成功",
     "usernameRequired": "請輸入使用者名稱",
     "passwordRequired": "請輸入密碼",
@@ -59,7 +65,16 @@
     "hotGames": "熱門遊戲",
     "allGames": "全部遊戲",
     "announcements": "公告",
-    "noAnnouncements": "暫無公告"
+    "noAnnouncements": "暫無公告",
+    "cockfightTitle": "鬥雞",
+    "sicboTitle": "骰寶",
+    "hotGamesTitle": "熱門遊戲",
+    "sportLabel": "體育",
+    "casinoLabel": "賭場",
+    "sportHeadline": "頂級體育合作夥伴",
+    "sportDescription": "隨時隨地下注 — 頂級賠率與即時賽事。",
+    "footerCopyright": "© 2025 LK68VIP. 版權所有。",
+    "customerServiceTitle": "客戶服務"
   },
   "game": {
     "title": "遊戲",
@@ -102,6 +117,8 @@
     "frozenBalance": "凍結餘額",
     "transactionHistory": "交易紀錄",
     "deposit": "充值",
+    "depositButton": "充值",
+    "withdrawButton": "提現",
     "withdraw": "提現",
     "noTransactions": "暫無交易紀錄",
     "type": "類型",
@@ -198,5 +215,21 @@
     "termsConditions": "條款與細則",
     "privacyPolicy": "隱私政策",
     "cookiePolicy": "Cookie 政策"
+  },
+  "menu": {
+    "me": "我",
+    "profile": "個人資料",
+    "wallet": "錢包",
+    "betHistory": "下注紀錄",
+    "transactionHistory": "交易紀錄",
+    "changePassword": "修改密碼",
+    "language": "語言",
+    "logout": "登出"
+  },
+  "menuDescription": {
+    "profile": "您的帳戶資訊",
+    "wallet": "管理您的錢包",
+    "betHistory": "查看下注紀錄",
+    "logout": "登出您的帳戶"
   }
 }

@@ -6,6 +6,23 @@
   background: linear-gradient(128deg, #e6d495, #442e18 50%, #b47e42);
 }
 
+.unauth-bg {
+  opacity: 0.05;
+  z-index: 99;
+}
+
+.bg-btn-gradient-lg {
+  background-image: linear-gradient(175deg, #e6d495, #442e18 50%, #b47e42);
+}
+
+.font-montserrat {
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+.font-exo {
+  font-family: var(--font-exo), sans-serif;
+}
+
 .gradient-text-tr {
   background: linear-gradient(
     207deg,
@@ -17,4 +34,45 @@
   );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.home-bg {
+  background-color: #15161b;
+}
+
+.nav-bg {
+  background-color: #0d141c;
+}
+
+.game-banner {
+  background-image: linear-gradient(180deg, #2a1810 0%, #0d0907 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.game-banner-mask {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(180, 126, 66, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.home-card-shadow {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 246, 215, 0.1);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }

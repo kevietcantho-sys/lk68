@@ -8,6 +8,35 @@ import type { User, Admin } from '@lk68/types';
 // ---------------------------------------------------------------------------
 
 export const TOKEN_KEY = 'AccessToken';
+const REMEMBER_DAYS = 30;
+
+function isBrowser() {
+  return typeof document !== 'undefined';
+}
+
+function setCookie(name: string, value: string, days?: number) {
+  if (!isBrowser()) return;
+  const parts = [`${name}=${encodeURIComponent(value)}`, 'Path=/', 'SameSite=Lax'];
+  if (days != null) {
+    const maxAge = days * 24 * 60 * 60;
+    parts.push(`Max-Age=${maxAge}`);
+  }
+  if (window.location.protocol === 'https:') parts.push('Secure');
+  document.cookie = parts.join('; ');
+}
+
+function getCookie(name: string): string | null {
+  if (!isBrowser()) return null;
+  const match = document.cookie
+    .split('; ')
+    .find((row) => row.startsWith(`${name}=`));
+  return match ? decodeURIComponent(match.split('=').slice(1).join('=')) : null;
+}
+
+function deleteCookie(name: string) {
+  if (!isBrowser()) return;
+  document.cookie = `${name}=; Path=/; Max-Age=0; SameSite=Lax`;
+}
 
 export interface AuthState {
   token: string | null;
@@ -38,14 +67,19 @@ export const createAuthStore = () =>
 
     // Actions
     setToken: (token: string, rememberMe = false) => {
-      const storage = rememberMe ? localStorage : sessionStorage;
-      storage.setItem(TOKEN_KEY, token);
+      setCookie(TOKEN_KEY, token, rememberMe ? REMEMBER_DAYS : undefined);
       set({ token, isAuthenticated: true, rememberMe });
     },
 
     clearAuth: () => {
-      localStorage.removeItem(TOKEN_KEY);
-      sessionStorage.removeItem(TOKEN_KEY);
+      deleteCookie(TOKEN_KEY);
+      // Best-effort cleanup of legacy storage from older releases.
+      if (isBrowser()) {
+        try {
+          localStorage.removeItem(TOKEN_KEY);
+          sessionStorage.removeItem(TOKEN_KEY);
+        } catch {}
+      }
       set({
         token: null,
         user: null,
@@ -59,12 +93,25 @@ export const createAuthStore = () =>
     },
 
     initialize: () => {
-      const token =
-        localStorage.getItem(TOKEN_KEY) ??
-        sessionStorage.getItem(TOKEN_KEY);
+      let token = getCookie(TOKEN_KEY);
+      let rememberMe = !!token;
+
+      // Migrate from legacy localStorage / sessionStorage if present.
+      if (!token && isBrowser()) {
+        try {
+          const legacyLocal = localStorage.getItem(TOKEN_KEY);
+          const legacySession = sessionStorage.getItem(TOKEN_KEY);
+          token = legacyLocal ?? legacySession;
+          rememberMe = legacyLocal !== null;
+          if (token) {
+            setCookie(TOKEN_KEY, token, rememberMe ? REMEMBER_DAYS : undefined);
+            localStorage.removeItem(TOKEN_KEY);
+            sessionStorage.removeItem(TOKEN_KEY);
+          }
+        } catch {}
+      }
 
       if (token) {
-        const rememberMe = localStorage.getItem(TOKEN_KEY) !== null;
         set({ token, isAuthenticated: true, isLoading: false, rememberMe });
       } else {
         set({ isLoading: false });

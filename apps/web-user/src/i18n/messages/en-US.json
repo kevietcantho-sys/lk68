@@ -13,7 +13,9 @@
     "search": "Search",
     "noData": "No data",
     "success": "Success",
-    "copySuccess": "Copied successfully"
+    "copySuccess": "Copied successfully",
+    "playNow": "Play now",
+    "comingSoon": "Coming soon"
   },
   "auth": {
     "signin": "Sign In",
@@ -36,6 +38,10 @@
     "haveAccount": "Already have an account?",
     "loginWithPhone": "Login with Phone",
     "loginWithUsername": "Login with Username",
+    "tabUsername": "Username",
+    "tabPhone": "Phone Number",
+    "registerNow": "Register Now",
+    "customerService": "Customer Service",
     "registerSuccess": "Registration successful",
     "usernameRequired": "Username is required",
     "passwordRequired": "Password is required",
@@ -59,7 +65,16 @@
     "hotGames": "Hot Games",
     "allGames": "All Games",
     "announcements": "Announcements",
-    "noAnnouncements": "No announcements"
+    "noAnnouncements": "No announcements",
+    "cockfightTitle": "COCKFIGHT",
+    "sicboTitle": "SIC BO",
+    "hotGamesTitle": "HOT GAMES",
+    "sportLabel": "SPORT",
+    "casinoLabel": "CASINO",
+    "sportHeadline": "Top sport partners",
+    "sportDescription": "Bet anywhere, anytime — premium odds and live in-play action.",
+    "footerCopyright": "© 2025 LK68VIP. All rights reserved.",
+    "customerServiceTitle": "Customer Service"
   },
   "game": {
     "title": "Game",
@@ -102,6 +117,8 @@
     "frozenBalance": "Frozen Balance",
     "transactionHistory": "Transaction History",
     "deposit": "Deposit",
+    "depositButton": "Deposit",
+    "withdrawButton": "Withdraw",
     "withdraw": "Withdraw",
     "noTransactions": "No transactions",
     "type": "Type",
@@ -198,5 +215,21 @@
     "termsConditions": "Terms & Conditions",
     "privacyPolicy": "Privacy Policy",
     "cookiePolicy": "Cookie Policy"
+  },
+  "menu": {
+    "me": "Me",
+    "profile": "Profile",
+    "wallet": "Wallet",
+    "betHistory": "Bet History",
+    "transactionHistory": "Transactions",
+    "changePassword": "Change Password",
+    "language": "Language",
+    "logout": "Logout"
+  },
+  "menuDescription": {
+    "profile": "Your account information",
+    "wallet": "Manage your wallet",
+    "betHistory": "View your bet history",
+    "logout": "Sign out of your account"
   }
 }
